@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Med Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, encouraging — a serious study tool, not a toy
+   IDEA: an anatomy atlas plate — arterial red, venous blue, white paper
+   PICTURE: the circulation drawn as a live circuit; each lesson gets its own plate
+   COLOUR+TYPE: white / ink, arterial #b3261e, venous #1f4e8c; Inter Tight + Inter
+   LAYOUT: sticky tab bar, roadmap of units, lesson reader, quiz, cards, progress */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191c,#eceef1);--mut:light-dark(#5b6168,#a3a9b1);--line:light-dark(#e3e5e8,#2b2f35);--card:light-dark(#f6f7f8,#1b1e22);--red:light-dark(#b3261e,#ff6b5f);--blue:light-dark(#1f4e8c,#7fb0ff);--ok:light-dark(#1d6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.mut{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
+nav b{flex:none;font-family:"Inter Tight",Inter,sans-serif;margin-right:auto;white-space:nowrap;font-size:17px}
+nav b i{color:var(--red);font-style:normal}
+nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px}
+nav a.on{color:var(--ink);background:var(--card)}
+</style>
+<nav><div class="wrap"><b>Open<i>Med</i></b>
+<a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search" aria-label="Search">Search</a></div></nav>
+
+<main id="app"></main>
+<div id="zoom" hidden><figure><img alt=""><figcaption></figcaption></figure></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.fig{position:relative;min-height:320px;background:var(--card);border-radius:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:20px}
+.unit{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.unit.live{border-color:var(--red)}
+.unit small{display:block;color:var(--mut);font-size:13px}
+.lessons{display:grid;gap:10px;margin-top:16px}
+.les{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:14px 16px;min-height:64px;background:var(--bg)}
+.les .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:700;border:1px solid var(--line)}
+.les.done .n{background:var(--ok);color:#fff;border-color:var(--ok)}
+.les span:last-child{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+.note{border-left:3px solid var(--blue);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
+.reader{max-width:720px;margin:0 auto}
+.reader p,.reader li{font-size:17px}
+.reader .fig{margin:20px 0;min-height:clamp(300px,62vw,440px)}
+.key{background:var(--card);border-radius:12px;padding:14px 18px;margin:18px 0}
+.key h3{color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.q{max-width:720px;margin:0 auto}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;background:var(--bg)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .4s}
+.flash{position:relative;overflow:hidden;width:100%;min-height:290px;border-radius:20px;border:1px solid var(--line);background:var(--bg);padding:0;text-align:left;display:flex;flex-direction:column;box-shadow:0 14px 30px -20px rgba(0,0,0,.45)}
+.flash .top{display:flex;align-items:center;gap:8px;padding:11px 18px;background:var(--uc);color:#fff;font-size:13px;font-weight:600}
+.flash .top svg{width:18px;height:18px;flex:none}
+.flash .top span:last-child{margin-left:auto;opacity:.85}
+.flash .face{flex:1;display:grid;place-items:center;text-align:center;padding:26px 22px 64px;font:700 clamp(20px,3vw,26px)/1.25 "Inter Tight",Inter,sans-serif}
+.flash .ans{display:block;margin-top:14px;font:600 18px/1.45 Inter,sans-serif;color:var(--uc);animation:fade .35s}
+.flash .hint{display:block;margin-top:12px;font:400 14px Inter,sans-serif;color:var(--mut)}
+.flash .wave{position:absolute;left:0;right:0;bottom:14px;height:34px;width:100%;opacity:.3;color:var(--uc)}
+.flash .fold{position:absolute;right:0;bottom:0;width:30px;height:30px;background:linear-gradient(135deg,transparent 50%,color-mix(in srgb,var(--uc) 30%,var(--card)) 50%)}
+.flash.back{background:color-mix(in srgb,var(--uc) 6%,var(--bg))}
+.boxes{display:flex;gap:4px;margin:10px 0 4px}.boxes i{flex:1;height:6px;border-radius:4px;background:var(--line)}.boxes i.on{background:var(--uc)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.picker button{min-height:96px;text-align:left;padding:16px;background:var(--bg);font-weight:700}
+.picker small{display:block;color:var(--mut);font-weight:400}
+input[type=search]{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.hit{display:block;width:100%;text-align:left;padding:12px 16px;margin:8px 0;background:var(--bg);height:auto}
+.hit small{display:block;color:var(--mut);font-size:14px}
+mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}.chip{border-radius:999px;padding:0 18px;background:var(--bg)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.deck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;margin:8px 0;background:var(--bg)}.deck.on{border-color:var(--uc);box-shadow:inset 4px 0 0 var(--uc)}.deck span:last-child{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}.deck em{font-style:normal;color:var(--uc);font-weight:700}
+.sticky{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);margin-top:16px}
+.ud{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}.ud summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:56px}.ud summary::-webkit-details-marker{display:none}.ud[open] summary{border-bottom:1px solid var(--line)}.ud .lessons{padding:0 12px 12px}.ud small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+button.unit{text-align:left;height:auto;display:block;border-color:var(--uc)}
+.scroll{overflow-x:auto;max-width:100%}.reader table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.reader th,.reader td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}.reader th{font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:18px 0 22px}.gal figcaption{grid-column:1/-1;font-size:13px;color:var(--mut)}.gal figcaption a{color:inherit}
+.ph{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;height:auto;display:flex;flex-direction:column;gap:8px;align-items:center;cursor:zoom-in}.ph img{width:100%;height:220px;object-fit:contain}.gal.one .ph img{height:min(60vw,380px)}.ph span{font-size:13px;color:#4a4f55;text-align:center;line-height:1.3}
+#zoom{position:fixed;inset:0;z-index:20;background:rgba(10,12,15,.86);display:grid;place-items:center;padding:20px;cursor:zoom-out}#zoom[hidden]{display:none}#zoom figure{margin:0;background:#fff;border-radius:16px;padding:16px;max-width:min(94vw,900px);max-height:92vh;display:flex;flex-direction:column;gap:10px}#zoom img{max-width:100%;max-height:calc(92vh - 80px);object-fit:contain}#zoom figcaption{color:#333;font-size:14px;text-align:center}
+.unithead{display:flex;align-items:center;gap:10px}.unithead svg{width:26px;height:26px;color:var(--uc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border-radius:14px;padding:16px}.stat b{display:block;font:700 clamp(28px,4vw,40px) "Inter Tight"}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+
+<footer class="band"><div class="wrap">OpenMed is a free study project. It's for learning only — not medical advice, and not a substitute for your school's curriculum. Every lesson should be reviewed by a qualified clinician or educator before it's relied on. Progress is saved in this browser only.</div></footer>
+
+<script>
+{
+/* ---------- storage (per-browser, safe) ---------- */
+let mem={};
+const load=()=>{try{return JSON.parse(localStorage.getItem('openmed')||'{}')}catch(e){return mem}};
+const save=s=>{mem=s;try{localStorage.setItem('openmed',JSON.stringify(s))}catch(e){}};
+let S=Object.assign({done:{},quiz:{},cards:{}},load());
+
+/* ---------- course roadmap ---------- */
+const UNITS=[
+['Foundations','Cell bio, biochem, histology, genetics',0],
+['Cardiovascular','8 lessons · questions · flashcards',1],
+['Respiratory','5 lessons · questions · flashcards',1],
+['Renal','Filtration, acid–base, electrolytes',0],
+['Gastrointestinal','Digestion, liver, GI path',0],
+['Endocrine','Hormones, diabetes, thyroid',0],
+['Neuroscience','Neuroanatomy, pathways, stroke',0],
+['Hematology','Blood cells, clotting, anemia',0],
+['Musculoskeletal','Bones, joints, muscle',0],
+['Reproductive','Physiology, pregnancy',0],
+['Pharmacology','Principles, drug classes',0],
+['Clinical skills','History, exam, reasoning',0]];
+
+/* ---------- diagrams ---------- */
+const circuit=`<svg viewBox="0 0 520 340" role="img" aria-label="Diagram of blood flow through the heart, lungs and body">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="190" y="18" width="140" height="54" rx="14" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="260" y="51" text-anchor="middle" font-weight="700" fill="var(--ink)">Lungs</text>
+<rect x="190" y="268" width="140" height="54" rx="14" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="260" y="301" text-anchor="middle" font-weight="700" fill="var(--ink)">Body</text>
+<g font-weight="700" font-size="15">
+<rect x="120" y="110" width="110" height="56" rx="12" fill="var(--blue)"/><text x="175" y="143" text-anchor="middle" fill="#fff">RA</text>
+<rect x="120" y="182" width="110" height="56" rx="12" fill="var(--blue)"/><text x="175" y="215" text-anchor="middle" fill="#fff">RV</text>
+<rect x="290" y="110" width="110" height="56" rx="12" fill="var(--red)"/><text x="345" y="143" text-anchor="middle" fill="#fff">LA</text>
+<rect x="290" y="182" width="110" height="56" rx="12" fill="var(--red)"/><text x="345" y="215" text-anchor="middle" fill="#fff">LV</text></g>
+<g fill="none" stroke-width="3" style="color:var(--blue)" stroke="var(--blue)">
+<path d="M190 295H70V138H116" marker-end="url(#ar)"/><path d="M175 166V178" marker-end="url(#ar)"/><path d="M120 210H40V45H186" marker-end="url(#ar)"/></g>
+<g fill="none" stroke-width="3" style="color:var(--red)" stroke="var(--red)">
+<path d="M330 45H480V138H404" marker-end="url(#ar)"/><path d="M345 166V178" marker-end="url(#ar)"/><path d="M400 210H450V295H334" marker-end="url(#ar)"/></g>
+<g font-size="12" fill="var(--mut)"><text x="8" y="130" transform="rotate(-90 14 130)">pulmonary artery</text><text x="76" y="290">venae cavae</text><text x="400" y="38">pulmonary veins</text><text x="404" y="288">aorta</text>
+<text x="182" y="176">tricuspid</text><text x="352" y="176">mitral</text></g>
+<circle r="7" fill="var(--ink)"><animateMotion dur="7s" repeatCount="indefinite" path="M190 295H70V138H175V210H40V45H330H480V138H345V210H450V295H190"/></circle>
+</svg>`;
+const ecg=`<svg viewBox="0 0 520 260" role="img" aria-label="One ECG beat with P wave, QRS complex and T wave labelled">
+<g stroke="var(--line)">${Array.from({length:27},(_,i)=>`<line x1="${i*20}" y1="0" x2="${i*20}" y2="260"/>`).join('')}${Array.from({length:14},(_,i)=>`<line x1="0" y1="${i*20}" x2="520" y2="${i*20}"/>`).join('')}</g>
+<path d="M0 170H60Q80 140 100 170H140L150 182L170 50L188 200L198 170H250Q285 115 320 170H520" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/>
+<g font-weight="700" font-size="16" fill="var(--ink)" text-anchor="middle"><text x="80" y="132">P</text><text x="170" y="38">QRS</text><text x="285" y="106">T</text></g>
+<g font-size="12" fill="var(--mut)"><path d="M62 225H150" stroke="var(--blue)" stroke-width="2"/><text x="106" y="245" text-anchor="middle">PR interval</text>
+<path d="M148 215H198" stroke="var(--blue)" stroke-width="2"/><text x="173" y="208" text-anchor="middle">QRS</text>
+<path d="M148 250H322" stroke="var(--mut)" stroke-dasharray="4 4"/><text x="400" y="250">QT interval</text></g></svg>`;
+
+/* ---------- anatomical illustrations ---------- */
+const HEART='M178 118C120 128 92 190 104 250C118 318 210 372 322 398C352 392 418 320 432 246C446 176 418 118 364 108C330 102 300 112 284 120C258 108 214 108 178 118Z';
+const defs=p=>`<defs><radialGradient id="${p}m" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#e07d74"/><stop offset=".55" stop-color="#b8463d"/><stop offset="1" stop-color="#7a221c"/></radialGradient>
+<linearGradient id="${p}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d68a8"/><stop offset="1" stop-color="#1d3660"/></linearGradient>
+<linearGradient id="${p}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2392f"/><stop offset="1" stop-color="#6e1611"/></linearGradient>
+<marker id="${p}a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+const vessels=p=>`<g fill="none" stroke-linecap="round">
+<path d="M232 205C228 150 236 112 248 90M248 92C222 70 182 66 142 72" stroke="#1d3660" stroke-width="32"/><path d="M232 205C228 150 236 112 248 90M248 92C222 70 182 66 142 72" stroke="url(#${p}b)" stroke-width="26"/>
+<path d="M166 150V36M168 270C166 320 166 360 164 418" stroke="#1d3660" stroke-width="30"/><path d="M166 150V36M168 270C166 320 166 360 164 418" stroke="#3d68a8" stroke-width="24"/>
+<path d="M392 140C392 110 392 80 380 60C360 28 300 30 284 60C270 88 272 150 276 212" stroke="#6e1611" stroke-width="38"/><path d="M392 140C392 110 392 80 380 60C360 28 300 30 284 60C270 88 272 150 276 212" stroke="#c2392f" stroke-width="31"/><path d="M290 70C300 48 340 44 360 58" stroke="#fff" stroke-opacity=".28" stroke-width="6"/>
+<path d="M405 148H446M405 182H446" stroke="#c2392f" stroke-width="16"/></g>`;
+const outer=p=>`<path d="${HEART}" fill="url(#${p}m)" stroke="#5e1a16" stroke-width="2"/><ellipse cx="190" cy="168" rx="56" ry="24" transform="rotate(-28 190 168)" fill="#fff" opacity=".13"/>`;
+const lab=(x,y,t,lx,ly,anchor)=>{const w=t.length*7.4,ex=anchor==='end'?x-w-8:x+w+8;return `<path d="M${lx} ${ly}L${ex} ${y-5}" stroke="var(--mut)" stroke-width="1.2"/><circle cx="${lx}" cy="${ly}" r="3" fill="var(--ink)"/><text x="${x}" y="${y}" text-anchor="${anchor||'start'}" font-size="13" font-weight="600" fill="var(--ink)">${t}</text>`};
+const heartXS=()=>{const p='hx';return `<svg viewBox="-90 0 700 420" role="img" aria-label="Cross-section of the heart showing four chambers, valves and great vessels">${defs(p)}${vessels(p)}${outer(p)}
+<path d="M150 150C128 170 126 225 150 250C175 268 214 258 228 232C238 205 228 165 205 150C188 140 166 140 150 150Z" fill="url(#${p}b)"/>
+<path d="M150 272C160 315 215 350 280 366C268 330 258 300 258 270C256 254 244 246 228 254C204 266 172 270 150 272Z" fill="url(#${p}b)"/>
+<path d="M300 130C320 112 372 112 396 132C412 148 410 186 390 200C366 214 320 212 304 196C290 180 288 148 300 130Z" fill="url(#${p}r)"/>
+<path d="M290 245C300 225 345 218 375 232C398 246 400 290 385 320C370 348 340 370 318 378C312 350 300 320 292 296C286 278 284 258 290 245Z" fill="url(#${p}r)"/>
+<g stroke="#f6e9dc" stroke-width="3.5" stroke-linecap="round"><path d="M186 256L198 278M220 250L212 274M318 204L328 230M350 206L344 232M266 214L272 226M284 214L278 226"/></g>
+<g fill="#fff" font-weight="700" font-size="16" text-anchor="middle"><text x="180" y="205">RA</text><text x="214" y="300">RV</text><text x="352" y="166">LA</text><text x="340" y="298">LV</text></g>
+<g>${lab(-82,40,'Superior vena cava',152,60)}${lab(-82,96,'Pulmonary trunk',150,76)}${lab(-82,262,'Tricuspid valve',188,266)}${lab(-82,410,'Inferior vena cava',158,400)}${lab(602,26,'Aorta',372,40,'end')}${lab(602,140,'Pulmonary veins',440,150,'end')}${lab(602,238,'Mitral valve',338,218,'end')}${lab(602,330,'Septum',276,320,'end')}${lab(602,392,'Apex',330,392,'end')}</g></svg>`};
+const conduction=(()=>{const p='cd';return `<svg viewBox="-90 0 700 420" role="img" aria-label="Heart with the conduction system drawn on it, from SA node to Purkinje fibres">${defs(p)}${vessels(p)}${outer(p)}
+<g opacity=".55"><path d="M150 150C128 170 126 225 150 250C175 268 214 258 228 232C238 205 228 165 205 150C188 140 166 140 150 150Z" fill="url(#${p}b)"/><path d="M150 272C160 315 215 350 280 366C268 330 258 300 258 270C256 254 244 246 228 254C204 266 172 270 150 272Z" fill="url(#${p}b)"/><path d="M300 130C320 112 372 112 396 132C412 148 410 186 390 200C366 214 320 212 304 196C290 180 288 148 300 130Z" fill="url(#${p}r)"/><path d="M290 245C300 225 345 218 375 232C398 246 400 290 385 320C370 348 340 370 318 378C312 350 300 320 292 296C286 278 284 258 290 245Z" fill="url(#${p}r)"/></g>
+<g fill="none" stroke="#ffd23f" stroke-linecap="round" stroke-linejoin="round"><path d="M172 150C200 180 220 205 246 236" stroke-width="2.5" stroke-dasharray="5 5"/>
+<path d="M246 236L268 262" stroke-width="6"/><path d="M268 262C284 290 296 330 316 372M268 262C256 292 252 326 270 360" stroke-width="4.5"/>
+<path d="M316 372C342 368 366 346 384 318M330 366C356 344 376 300 386 262M270 360C240 352 206 334 180 308M262 352C228 330 196 300 164 284" stroke-width="2.5"/></g>
+<circle cx="172" cy="150" r="10" fill="#ffd23f" stroke="#8a6d00" stroke-width="2"/><circle cx="246" cy="236" r="8" fill="#ffd23f" stroke="#8a6d00" stroke-width="2"/>
+<circle r="6" fill="#fff" stroke="#8a6d00"><animateMotion dur="2.4s" repeatCount="indefinite" path="M172 150C200 180 220 205 246 236L268 262C284 290 296 330 316 372C342 368 366 346 384 318"/></circle>
+<g>${lab(-82,120,'SA node · 60–100/min',166,146)}${lab(-82,232,'Internodal pathways',206,192)}${lab(602,212,'AV node · 40–60/min',252,234,'end')}${lab(602,262,'Bundle of His',268,258,'end')}${lab(602,300,'Bundle branches',294,312,'end')}${lab(602,350,'Purkinje fibres · 20–40/min',378,322,'end')}${lab(-82,330,'Right bundle branch',254,320)}</g></svg>`})();
+const coronary=(()=>{const p='co';return `<svg viewBox="-90 0 700 420" role="img" aria-label="Front view of the heart with the right coronary, left anterior descending and circumflex arteries">${defs(p)}
+<g fill="none" stroke-linecap="round"><path d="M240 160C236 110 240 70 262 46C286 22 340 26 356 60" stroke="#6e1611" stroke-width="36"/><path d="M240 160C236 110 240 70 262 46C286 22 340 26 356 60" stroke="#c2392f" stroke-width="29"/>
+<path d="M300 168C300 130 306 100 318 82" stroke="#1d3660" stroke-width="34"/><path d="M300 168C300 130 306 100 318 82" stroke="#3d68a8" stroke-width="28"/></g>
+${outer(p)}<path d="M290 150C286 220 296 310 322 396" fill="none" stroke="#5e1a16" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#4a0d09" stroke-width="9"><path d="M238 150C200 154 156 182 136 230C122 270 140 318 196 352"/><path d="M262 150C276 146 290 146 300 150"/><path d="M300 150C292 210 300 300 324 392M296 210C320 222 344 236 360 262M298 262C318 276 336 296 346 320"/><path d="M300 150C350 136 404 158 424 212C432 240 430 266 420 290M410 190C400 222 396 250 400 280"/></g>
+<g stroke="#ff6a57" stroke-width="5.5"><path d="M238 150C200 154 156 182 136 230C122 270 140 318 196 352"/><path d="M262 150C276 146 290 146 300 150"/><path d="M300 150C292 210 300 300 324 392M296 210C320 222 344 236 360 262M298 262C318 276 336 296 346 320"/><path d="M300 150C350 136 404 158 424 212C432 240 430 266 420 290M410 190C400 222 396 250 400 280"/></g></g>
+<g>${lab(-82,250,'Right coronary (RCA)',134,240)}<text x="-82" y="268" font-size="12" fill="var(--mut)">inferior wall · II, III, aVF</text>${lab(-82,40,'Aorta',248,70)}${lab(602,40,'Pulmonary trunk',316,92,'end')}${lab(602,132,'Left main',280,148,'end')}${lab(602,200,'Circumflex (LCx)',418,196,'end')}<text x="602" y="218" font-size="12" fill="var(--mut)" text-anchor="end">lateral wall · I, aVL, V5–V6</text>${lab(602,360,'LAD',318,350,'end')}<text x="602" y="378" font-size="12" fill="var(--mut)" text-anchor="end">anterior wall · V1–V4</text></g></svg>`})();
+const lungs=(()=>`<svg viewBox="-90 0 700 420" role="img" aria-label="Front view of both lungs with lobes, fissures and bronchial tree">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4b3ab"/><stop offset="1" stop-color="#d77a70"/></linearGradient></defs>
+<path d="M236 84C200 72 150 102 120 162C90 232 80 322 96 374C150 390 210 384 242 362C252 300 248 200 242 124Z" fill="url(#lg)" stroke="#a9473e" stroke-width="2"/>
+<path d="M284 84C320 72 370 102 400 162C430 232 440 322 424 374C370 390 322 384 292 362C308 336 318 300 304 280C290 262 290 220 286 124Z" fill="url(#lg)" stroke="#a9473e" stroke-width="2"/>
+<g fill="none" stroke="#a9473e" stroke-width="2" opacity=".8"><path d="M122 214C160 216 204 210 244 200M108 300C156 258 204 218 244 176M416 300C368 262 324 214 290 176"/></g>
+<g fill="none" stroke-linecap="round" stroke="#f8ece0"><path d="M260 20V142" stroke-width="22"/><path d="M260 142L214 178M260 142L310 184" stroke-width="15"/>
+<path d="M214 178L180 160M214 178L190 236M214 178L214 290M310 184L346 164M310 184L338 250M310 184L310 300" stroke-width="8"/>
+<path d="M180 160L150 140M180 160L160 190M190 236L150 240M190 236L170 280M214 290L180 330M214 290L222 340M346 164L376 146M346 164L370 196M338 250L380 262M338 250L356 300M310 300L340 340M310 300L300 346" stroke-width="4"/></g>
+<g stroke="#c9b9a8" stroke-width="2">${[34,48,62,76,90,104,118].map(y=>`<path d="M250 ${y}H270"/>`).join('')}</g>
+<g font-weight="700" font-size="14" fill="#5a1b16" text-anchor="middle"><text x="168" y="190">upper</text><text x="140" y="262">middle</text><text x="160" y="350">lower</text><text x="368" y="210">upper</text><text x="372" y="340">lower</text></g>
+<g>${lab(-82,40,'Trachea',250,60)}${lab(-82,100,'Right lung · 3 lobes',140,136)}${lab(602,100,'Left lung · 2 lobes',380,136,'end')}${lab(602,30,'Cartilage rings',270,48,'end')}${lab(-82,218,'Horizontal fissure',126,214)}${lab(602,250,'Cardiac notch',306,286,'end')}${lab(602,180,'Main bronchus',304,178,'end')}</g></svg>`)();
+const alveolus=(()=>`<svg viewBox="-90 0 700 380" role="img" aria-label="Close-up of one alveolus and a capillary, with oxygen moving into blood and carbon dioxide moving out">
+<defs><radialGradient id="av" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff6f3"/><stop offset="1" stop-color="#f5c9c2"/></radialGradient></defs>
+<circle cx="230" cy="150" r="118" fill="url(#av)" stroke="#c76a60" stroke-width="5"/><circle cx="230" cy="150" r="111" fill="none" stroke="#e7b84a" stroke-width="3" stroke-dasharray="2 4" opacity=".8"/>
+<path d="M118 96C126 80 140 70 152 68L156 92C142 92 130 98 122 108Z" fill="#d98b82" stroke="#a9473e"/><g fill="#e7b84a">${[[134,86],[142,80],[146,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
+<ellipse cx="200" cy="130" rx="22" ry="16" fill="#cfa3c9" stroke="#8d5c88"/><circle cx="196" cy="128" r="6" fill="#8d5c88"/>
+<path d="M-90 350C80 272 340 272 610 330" fill="none" stroke="#7a1f19" stroke-width="58"/><path d="M-90 350C80 272 340 272 610 330" fill="none" stroke="#e06054" stroke-width="50"/>
+<g fill="#b3261e" stroke="#7a1f19">${[[60,312],[140,294],[230,288],[320,292],[410,304],[480,314]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="10"/>`).join('')}</g>
+<g stroke-width="4" fill="none" stroke-linecap="round"><g stroke="#b3261e"><path d="M190 200V262" marker-end="url(#oa)"/><path d="M250 206V264" marker-end="url(#oa)"/></g><g stroke="#1f4e8c"><path d="M300 262V204" marker-end="url(#ob)"/></g></g>
+<defs><marker id="oa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="ob" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e8c"/></marker></defs>
+<g font-weight="700" font-size="14"><text x="160" y="232" fill="#b3261e">O₂</text><text x="310" y="234" fill="#1f4e8c">CO₂</text><text x="230" y="60" text-anchor="middle" fill="#7a3b35">alveolar air</text></g>
+<g>${lab(602,40,'Type I pneumocyte · thin wall',332,110,'end')}${lab(-82,30,'Type II pneumocyte',140,80)}<text x="-82" y="48" font-size="12" fill="var(--mut)">makes surfactant</text>${lab(602,140,'Surfactant layer',336,150,'end')}${lab(602,190,'Alveolar macrophage',220,128,'end')}${lab(-82,250,'Capillary + red cells',52,300)}${lab(602,250,'Very thin barrier',236,274,'end')}</g></svg>`)();
+/* ---------- lessons ---------- */
+const L=[
+{t:'Heart anatomy & blood flow',m:8,fig:circuit,body:`
+<p>The heart is two pumps working side by side. The <b>right heart</b> sends blood to the lungs (the pulmonary circuit). The <b>left heart</b> sends it to the whole body (the systemic circuit).</p>
+<h3>The path of one red blood cell</h3>
+<ol><li>Venae cavae → <b>right atrium</b></li><li>Through the <b>tricuspid valve</b> → <b>right ventricle</b></li><li>Through the <b>pulmonary valve</b> → pulmonary arteries → lungs (picks up O₂, drops CO₂)</li><li>Pulmonary veins → <b>left atrium</b></li><li>Through the <b>mitral valve</b> → <b>left ventricle</b></li><li>Through the <b>aortic valve</b> → aorta → body</li></ol>
+<p>The left ventricle wall is much thicker than the right because systemic pressure is far higher than pulmonary pressure.</p>
+<div class="note">Trap: pulmonary <b>arteries</b> carry deoxygenated blood, and pulmonary <b>veins</b> carry oxygenated blood. Arteries = away from the heart, not "oxygen-rich".</div>`,
+key:['Right heart → lungs, left heart → body','Atrioventricular valves: tricuspid (right), mitral (left)','Semilunar valves: pulmonary and aortic','LV has the thickest wall']},
+{t:'Conduction system & ECG basics',m:10,fig:conduction,fig2:ecg,body:`
+<p>Each heartbeat starts with an electrical signal. The <b>SA node</b> in the right atrium is the normal pacemaker. The signal spreads across the atria, pauses at the <b>AV node</b> (so the ventricles can fill), then races down the His bundle, bundle branches and Purkinje fibres.</p>
+<p>If a higher pacemaker fails, lower tissue takes over at a slower rate — that's why the rates in the diagram drop as you go down.</p>
+<h3>Reading one beat</h3>
+<ul><li><b>P wave</b> — atrial depolarisation</li><li><b>PR interval</b> — mostly the AV node delay (normal 120–200 ms)</li><li><b>QRS</b> — ventricular depolarisation (normal under 120 ms)</li><li><b>T wave</b> — ventricular repolarisation</li></ul>
+<p>Atrial repolarisation happens at the same time as the QRS, so it's hidden.</p>
+<div class="note">At standard speed (25 mm/s), one small box = 0.04 s and one big box = 0.2 s.</div>`,
+key:['SA node is the normal pacemaker','AV node delay lets the ventricles fill','Wide QRS (≥120 ms) suggests slow conduction in the ventricles','Long PR (>200 ms) = first-degree AV block']},
+{t:'The cardiac cycle',m:9,body:`
+<p>One heartbeat has two big halves: <b>systole</b> (contraction) and <b>diastole</b> (relaxation). Valves open and close only because of pressure differences.</p>
+<h3>The four phases (left side)</h3>
+<ol><li><b>Isovolumetric contraction</b> — ventricle squeezes, all valves closed, pressure rises fast.</li><li><b>Ejection</b> — LV pressure beats aortic pressure, aortic valve opens.</li><li><b>Isovolumetric relaxation</b> — aortic valve closes, all valves closed again, pressure falls.</li><li><b>Filling</b> — mitral valve opens; rapid filling, then slow filling, then the atrial "kick".</li></ol>
+<h3>Heart sounds</h3>
+<ul><li><b>S1</b> — mitral & tricuspid valves closing (start of systole)</li><li><b>S2</b> — aortic & pulmonary valves closing (end of systole)</li><li><b>S3</b> — during rapid filling; can be normal in young people and pregnancy, but in older adults suggests a volume-overloaded ventricle (e.g. heart failure)</li><li><b>S4</b> — atrial kick into a stiff ventricle; always worth looking into</li></ul>`,
+key:['Valves move because of pressure, not muscle','"Isovolumetric" = all valves shut, volume unchanged','S1 = AV valves close, S2 = semilunar valves close','S4 = stiff ventricle']},
+{t:'Cardiac output & haemodynamics',m:10,body:`
+<p><b>Cardiac output (CO) = heart rate × stroke volume.</b> At rest that's about 5 L/min in an adult.</p>
+<ul><li><b>Stroke volume</b> = end-diastolic volume − end-systolic volume</li><li><b>Ejection fraction</b> = stroke volume ÷ end-diastolic volume (normal roughly 55–70%)</li><li><b>Mean arterial pressure</b> ≈ diastolic + ⅓ × (systolic − diastolic)</li><li>MAP = CO × total peripheral resistance</li></ul>
+<h3>What changes stroke volume</h3>
+<ul><li><b>Preload</b> — how stretched the ventricle is before it contracts. More stretch → stronger contraction, up to a point (the <b>Frank–Starling</b> law).</li><li><b>Afterload</b> — what the ventricle pushes against (mostly arterial pressure). Higher afterload → lower stroke volume.</li><li><b>Contractility</b> — how hard the muscle squeezes at a given stretch (raised by sympathetic stimulation).</li></ul>
+<div class="note">Example: HR 70 × SV 70 mL = 4.9 L/min. BP 120/80 → MAP ≈ 80 + 40/3 ≈ 93 mmHg.</div>`,
+key:['CO = HR × SV','EF = SV ÷ EDV','Frank–Starling: more stretch → more force','Afterload ↑ → stroke volume ↓']},
+{t:'Coronary circulation & ischaemia',m:9,fig:coronary,body:`
+<p>The heart feeds itself through the coronary arteries, which branch off the aorta right above the aortic valve. The left ventricle is mostly perfused during <b>diastole</b>, because contraction squeezes its vessels shut — so a very fast heart rate (short diastole) cuts its blood supply.</p>
+<ul><li><b>LAD</b> (left anterior descending) — anterior wall and most of the septum</li><li><b>LCx</b> (left circumflex) — lateral wall</li><li><b>RCA</b> (right coronary) — right ventricle, usually the inferior wall, and usually the SA and AV nodes</li></ul>
+<p>"Dominance" means which artery gives off the posterior descending artery. Most people are <b>right dominant</b>.</p>
+<h3>Ischaemia in one line each</h3>
+<ul><li><b>Stable angina</b> — chest pain on exertion, relieved by rest</li><li><b>Unstable angina / NSTEMI</b> — pain at rest or worsening; NSTEMI has raised troponin</li><li><b>STEMI</b> — full-thickness injury, ST elevation in the leads facing the blocked territory</li></ul>`,
+key:['LV fills its coronaries in diastole','LAD → anterior, LCx → lateral, RCA → inferior','Troponin rise = myocardial injury','ST elevation pattern points to the culprit artery']},
+{t:'Heart failure',m:9,body:`
+<p>Heart failure means the heart can't pump enough blood for the body's needs, or can only do it at high filling pressures.</p>
+<h3>Classified by ejection fraction</h3>
+<ul><li><b>HFrEF</b> — reduced EF, 40% or less (weak squeeze)</li><li><b>HFmrEF</b> — mildly reduced, 41–49%</li><li><b>HFpEF</b> — preserved EF, 50% or more (stiff ventricle that fills poorly)</li></ul>
+<h3>Left vs right</h3>
+<ul><li><b>Left-sided</b> — blood backs up into the lungs: breathlessness, orthopnoea (worse lying flat), waking up breathless at night, crackles.</li><li><b>Right-sided</b> — blood backs up into the body: raised jugular venous pressure, leg swelling, enlarged liver.</li></ul>
+<p>The most common cause of right heart failure is left heart failure.</p>
+<div class="note">For HFrEF, current guidelines build treatment on four drug classes that improve survival. Specific drugs and doses are decided by clinicians, not by this course.</div>`,
+key:['HFrEF ≤40%, HFpEF ≥50%','Left failure → lungs, right failure → body','Left HF is the top cause of right HF','Orthopnoea = breathless lying flat']}];
+
+/* ---------- questions ---------- */
+const Q=[
+['Which valve does blood pass through right before entering the left ventricle?',['Tricuspid','Mitral','Aortic','Pulmonary'],1,'Left atrium → mitral valve → left ventricle. The tricuspid is the right-side AV valve.'],
+['Which vessel carries oxygenated blood?',['Pulmonary artery','Superior vena cava','Pulmonary vein','Right coronary vein'],2,'Pulmonary veins bring oxygenated blood from the lungs back to the left atrium.'],
+['Why is the left ventricle wall thicker than the right?',['It holds more blood','It pumps against higher systemic pressure','It contracts first','It has more valves'],1,'The LV must generate systemic pressure, which is much higher than pulmonary pressure.'],
+['What does the PR interval mainly reflect?',['Ventricular repolarisation','Delay at the AV node','SA node firing','Purkinje conduction'],1,'Most of the PR interval is the deliberate pause at the AV node.'],
+['An ECG shows a PR interval of 240 ms with every P followed by a QRS. Most likely?',['Normal','First-degree AV block','Atrial fibrillation','Bundle branch block'],1,'PR over 200 ms with 1:1 conduction is first-degree AV block.'],
+['Which wave represents ventricular repolarisation?',['P','Q','T','U only'],2,'The T wave is ventricular repolarisation. Atrial repolarisation is hidden in the QRS.'],
+['During isovolumetric contraction, the valves are…',['Mitral open, aortic closed','All closed','All open','Aortic open, mitral closed'],1,'Pressure rises with every valve closed, so volume does not change.'],
+['S2 is caused by closure of…',['Mitral and tricuspid','Aortic and pulmonary','Mitral only','Atrial contraction'],1,'S2 marks the semilunar valves closing at the end of systole.'],
+['An S4 is best explained by…',['Rapid filling of a volume-overloaded ventricle','Atrial contraction into a stiff ventricle','Valve opening','A normal finding in all adults'],1,'S4 = atrial kick hitting a stiff, non-compliant ventricle.'],
+['HR 80/min, SV 60 mL. Cardiac output?',['4.8 L/min','5.6 L/min','140 mL/min','1.3 L/min'],0,'80 × 60 mL = 4800 mL/min = 4.8 L/min.'],
+['BP 120/90. Approximate MAP?',['100 mmHg','105 mmHg','110 mmHg','95 mmHg'],0,'90 + (30 ÷ 3) = 100 mmHg.'],
+['EDV 120 mL, ESV 50 mL. Ejection fraction?',['42%','58%','70%','50%'],1,'SV = 70 mL; 70 ÷ 120 ≈ 58%.'],
+['The left ventricle receives most of its coronary blood flow during…',['Systole','Diastole','Isovolumetric contraction','Equally throughout'],1,'Contraction compresses LV vessels, so flow happens mainly in diastole.'],
+['ST elevation in II, III and aVF points to which territory?',['Anterior','Lateral','Inferior','Septal only'],2,'II, III and aVF look at the inferior wall — usually the RCA.'],
+['A patient with EF 35% has…',['HFpEF','HFmrEF','HFrEF','Normal function'],2,'EF of 40% or less is heart failure with reduced ejection fraction.'],
+['Leg swelling and raised JVP suggest failure of the…',['Left heart','Right heart','Aortic valve only','SA node'],1,'Right-sided failure backs blood up into the systemic veins.']];
+
+/* ---------- flashcards ---------- */
+const F=[['Normal pacemaker of the heart','SA node'],['Valve between LA and LV','Mitral valve'],['Valve between RA and RV','Tricuspid valve'],['CO formula','HR × stroke volume'],['EF formula','Stroke volume ÷ end-diastolic volume'],['MAP estimate','Diastolic + ⅓(systolic − diastolic)'],['Normal PR interval','120–200 ms'],['Normal QRS duration','Under 120 ms'],['1 small ECG box at 25 mm/s','0.04 s'],['1 big ECG box at 25 mm/s','0.2 s'],['S1 caused by','Mitral + tricuspid closure'],['S2 caused by','Aortic + pulmonary closure'],['S4 suggests','Stiff ventricle (atrial kick)'],['Frank–Starling law','More preload stretch → stronger contraction (up to a limit)'],['Inferior leads','II, III, aVF'],['Anterior leads (LAD)','V1–V4'],['Lateral leads (LCx)','I, aVL, V5–V6'],['Most common dominance','Right dominant'],['HFrEF cut-off','EF ≤ 40%'],['HFpEF cut-off','EF ≥ 50%'],['Orthopnoea','Breathlessness lying flat'],['Most common cause of right HF','Left heart failure'],['AV node intrinsic rate','40–60 /min'],['Ventricular escape rate','20–40 /min']];
+/* ---------- unit 2 extras + unit 3 (respiratory) ---------- */
+const ICON={cv:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></svg>',
+resp:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11 2h2v8.5l3 2V9c0-1.6 1-3 2.5-3S22 9 22 14c0 4-1 7-3.5 7S14 19 14 17v-3.2l-2-1.3-2 1.3V17c0 2-2 4-4.5 4S2 18 2 14c0-5 2-8 3.5-8S8 7.4 8 9v3.5l3-2z"/></svg>'};
+const UN={cv:{name:'Cardiovascular',n:2,c:'var(--red)'},resp:{name:'Respiratory',n:3,c:'var(--blue)'}};
+const WAVE={cv:'<svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24H60Q70 16 80 24H100L106 28L116 4L126 32L132 24H170Q186 12 202 24H260Q270 16 280 24H300L306 28L316 4L326 32L332 24H370Q386 12 400 24" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+resp:'<svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C25 4 50 4 75 24S125 44 150 24 200 4 225 24 275 44 300 24 350 4 375 24 400 34 400 34" fill="none" stroke="currentColor" stroke-width="2"/></svg>'};
+const beat=x=>`L${x} 60L${x+6} 66L${x+14} 14L${x+22} 76L${x+28} 60`;
+const strips=`<svg viewBox="0 0 520 250" role="img" aria-label="Normal sinus rhythm compared with atrial fibrillation">
+<text x="10" y="22" font-weight="700" fill="var(--ink)">Sinus rhythm — regular, P before every QRS</text>
+<path d="M0 60${[30,150,270,390].map(x=>`L${x} 60Q${x+10} 48 ${x+20} 60L${x+36} 60${beat(x+36)}L${x+70} 60Q${x+85} 40 ${x+100} 60`).join('')}L520 60" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round" transform="translate(0,10)"/>
+<text x="10" y="152" font-weight="700" fill="var(--ink)">Atrial fibrillation — irregularly irregular, no P waves</text>
+<path d="M0 60${[20,95,140,250,300,410,470].map((x,i)=>`L${x} ${60+(i%2?3:-3)}L${x+5} 57${beat(x+8)}L${x+40} ${60+(i%2?-3:3)}`).join('')}L520 60" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round" transform="translate(0,140)"/></svg>`;
+const airway=`<svg viewBox="0 0 520 320" role="img" aria-label="Airway tree from trachea to alveoli">
+<g fill="none" stroke="var(--blue)" stroke-linecap="round"><path d="M200 20V90" stroke-width="16"/><path d="M200 90L130 150M200 90L270 150" stroke-width="11"/><path d="M130 150L95 205M130 150L160 205M270 150L240 205M270 150L305 205" stroke-width="7"/><path d="M95 205L80 250M95 205L110 250M160 205L150 250M160 205L175 250M240 205L228 250M240 205L255 250M305 205L292 250M305 205L320 250" stroke-width="4"/></g>
+<g fill="color-mix(in srgb,var(--red) 30%,var(--card))" stroke="var(--red)" stroke-width="1.5">${[80,110,150,175,228,255,292,320].map(x=>`<circle cx="${x}" cy="262" r="9"/><circle cx="${x-7}" cy="278" r="7"/><circle cx="${x+7}" cy="278" r="7"/>`).join('')}</g>
+<path d="M350 20V215" stroke="var(--mut)" stroke-width="2"/><path d="M350 230V295" stroke="var(--red)" stroke-width="2"/>
+<g font-size="13" fill="var(--ink)"><text x="362" y="40" font-weight="700">Conducting zone</text><text x="362" y="60" fill="var(--mut)">trachea → bronchi →</text><text x="362" y="78" fill="var(--mut)">terminal bronchioles</text><text x="362" y="98" fill="var(--mut)">no gas exchange</text><text x="362" y="118" fill="var(--mut)">(anatomic dead space)</text>
+<text x="362" y="250" font-weight="700">Respiratory zone</text><text x="362" y="270" fill="var(--mut)">respiratory bronchioles,</text><text x="362" y="288" fill="var(--mut)">alveolar ducts, alveoli</text><text x="214" y="40">trachea</text></g></svg>`;
+const volumes=`<svg viewBox="0 0 520 320" role="img" aria-label="Lung volumes and capacities stacked in one column">
+${[['IRV','~3.0 L',20,150],['TV','~0.5 L',170,25],['ERV','~1.2 L',195,60],['RV','~1.2 L',255,60]].map(([t,v,y,h],i)=>`<rect x="150" y="${y}" width="120" height="${h}" fill="${i===3?'var(--mut)':'var(--blue)'}" opacity="${[0.35,0.9,0.6,0.5][i]}" stroke="var(--bg)" stroke-width="2"/><text x="140" y="${y+h/2+5}" text-anchor="end" font-weight="700" fill="var(--ink)">${t}</text><text x="210" y="${y+h/2+5}" text-anchor="middle" font-size="12" fill="${i===1?'#fff':'var(--ink)'}">${v}</text>`).join('')}
+<g stroke="var(--red)" stroke-width="2" fill="none"><path d="M290 195V315M290 195h-6M290 315h-6"/><path d="M330 20V255M330 20h-6M330 255h-6"/><path d="M370 20V315M370 20h-6M370 315h-6"/></g>
+<g font-size="13" fill="var(--ink)"><text x="296" y="268">FRC</text><text x="336" y="140">VC</text><text x="376" y="168" font-weight="700">TLC ~6 L</text><text x="296" y="290" font-size="11" fill="var(--mut)">=ERV+RV</text></g>
+<text x="20" y="310" font-size="11" fill="var(--mut)">RV can't be measured by spirometry</text></svg>`;
+const hill=p50=>{let d='';for(let p=0;p<=100;p+=2){const s=p**2.7/(p**2.7+p50**2.7);d+=(p?'L':'M')+(60+p*4.3).toFixed(1)+' '+(270-s*230).toFixed(1)}return d};
+const o2=`<svg viewBox="0 0 520 320" role="img" aria-label="Oxygen–haemoglobin dissociation curve with a right shift">
+<g stroke="var(--line)"><path d="M60 270H490M60 40V270"/>${[25,50,75,100].map(s=>`<path d="M60 ${270-s*2.3}H490"/>`).join('')}</g>
+<path d="${hill(27)}" fill="none" stroke="var(--red)" stroke-width="3.5"/><path d="${hill(35)}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M176 270V155" stroke="var(--mut)" stroke-dasharray="3 3"/>
+<g font-size="12" fill="var(--mut)"><text x="52" y="274" text-anchor="end">0</text><text x="52" y="160" text-anchor="end">50%</text><text x="52" y="44" text-anchor="end">100%</text><text x="60" y="292">0</text><text x="275" y="292" text-anchor="middle">50</text><text x="490" y="292" text-anchor="end">100 mmHg PO₂</text><text x="160" y="290">P50 ≈ 27</text></g>
+<g font-size="13" font-weight="700"><text x="330" y="66" fill="var(--red)">normal</text><text x="330" y="118" fill="var(--blue)">right shift: O₂ unloads more easily</text></g></svg>`;
+
+L.push(
+{u:'cv',t:'Arrhythmia basics',m:10,fig:strips,body:`
+<p>An arrhythmia is any rhythm that isn't normal sinus rhythm. The first questions to ask on any strip: <b>Is it regular? Is there a P wave before every QRS? Is the QRS narrow or wide?</b></p>
+<h3>Atrial rhythms</h3>
+<ul><li><b>Atrial fibrillation</b> — chaotic atrial activity, no clear P waves, <b>irregularly irregular</b> QRS. Big risk: clots forming in the left atrium → stroke.</li><li><b>Atrial flutter</b> — a "sawtooth" baseline. Atria often run around 300/min with 2:1 block, giving a ventricular rate near 150.</li></ul>
+<h3>AV blocks</h3>
+<ul><li><b>First degree</b> — PR over 200 ms, every beat conducts.</li><li><b>Second degree, Mobitz I (Wenckebach)</b> — PR gets longer and longer until a beat drops. Usually AV node, often benign.</li><li><b>Second degree, Mobitz II</b> — PR stays fixed, then a beat suddenly drops. Lower in the system and can progress to complete block.</li><li><b>Third degree (complete)</b> — P waves and QRS complexes march independently. Nothing gets through.</li></ul>
+<h3>Ventricular rhythms</h3>
+<p><b>Ventricular tachycardia</b> is a fast, wide-QRS rhythm. <b>Ventricular fibrillation</b> is disorganised with no output — cardiac arrest.</p>`,
+key:['Regular? P before QRS? Narrow or wide?','AF = irregularly irregular, no P waves','Wenckebach: PR lengthens then drops','Mobitz II: fixed PR, sudden drop — more dangerous']},
+{u:'cv',t:'Heart murmurs',m:9,body:`
+<p>A murmur is the sound of turbulent blood flow. You describe it by <b>timing</b> (systolic or diastolic), <b>where it's loudest</b>, <b>shape</b>, and <b>where it spreads</b>.</p>
+<h3>Systolic</h3>
+<ul><li><b>Aortic stenosis</b> — crescendo–decrescendo, right upper sternal border, spreads to the carotids. Classic in older adults.</li><li><b>Mitral regurgitation</b> — holosystolic (whole of systole), loudest at the apex, spreads to the axilla.</li><li><b>Mitral valve prolapse</b> — a mid-systolic click, sometimes followed by a late murmur.</li><li><b>Hypertrophic cardiomyopathy</b> — gets <b>louder</b> with Valsalva or standing (less blood in the ventricle), unlike most murmurs.</li></ul>
+<h3>Diastolic</h3>
+<ul><li><b>Aortic regurgitation</b> — early diastolic, decrescendo, along the left sternal border.</li><li><b>Mitral stenosis</b> — opening snap then a low diastolic rumble at the apex.</li></ul>
+<div class="note">Rule of thumb: diastolic murmurs are always worth investigating.</div>`,
+key:['AS → carotids, MR → axilla','Holosystolic at apex = MR','Valsalva makes HCM louder','Opening snap + rumble = mitral stenosis']},
+{u:'resp',t:'Airways & the mechanics of breathing',m:9,fig:airway,body:`
+<p>The airways split about 23 times, from the trachea down to the alveoli. The first part only moves air; the last part actually swaps gases.</p>
+<ul><li><b>Conducting zone</b> — trachea to terminal bronchioles. Warms, humidifies and filters air. No gas exchange, so it's called <b>anatomic dead space</b> (about 150 mL in an adult).</li><li><b>Respiratory zone</b> — respiratory bronchioles, alveolar ducts and alveoli, where gas exchange happens.</li></ul>
+<h3>How air moves</h3>
+<p><b>Inspiration is active</b>: the diaphragm contracts and flattens, the chest gets bigger, pressure inside drops below the atmosphere, and air flows in. <b>Quiet expiration is passive</b>: the lungs and chest wall recoil. Forced expiration uses the abdominal and internal intercostal muscles.</p>
+<h3>Surfactant</h3>
+<p><b>Type II pneumocytes</b> make surfactant, which lowers surface tension so small alveoli don't collapse. Premature babies may not have enough yet, which causes neonatal respiratory distress syndrome.</p>`,
+key:['Conducting zone = dead space (~150 mL)','Inspiration active, quiet expiration passive','Diaphragm is the main inspiratory muscle','Type II pneumocytes make surfactant']},
+{u:'resp',t:'Lung volumes & spirometry',m:9,fig:volumes,body:`
+<p>Four <b>volumes</b> stack up to make the lungs' total. Add volumes together and you get <b>capacities</b>.</p>
+<ul><li><b>Tidal volume (TV)</b> — a normal breath, about 500 mL</li><li><b>Inspiratory reserve (IRV)</b> — extra you can breathe in</li><li><b>Expiratory reserve (ERV)</b> — extra you can push out</li><li><b>Residual volume (RV)</b> — what's left after a full breath out</li></ul>
+<p><b>FRC</b> (ERV + RV) is where the lungs rest at the end of a normal breath. <b>Vital capacity</b> is everything you can move. <b>TLC</b> is all of it.</p>
+<h3>Obstructive vs restrictive</h3>
+<ul><li><b>Obstructive</b> (asthma, COPD) — hard to get air <b>out</b>. FEV1 falls more than FVC, so <b>FEV1/FVC is low</b> (under 0.7). Air trapping raises RV and often TLC.</li><li><b>Restrictive</b> (fibrosis, chest-wall problems) — hard to get air <b>in</b>. TLC is low; FEV1/FVC is normal or high.</li></ul>`,
+key:['FRC = ERV + RV','Spirometry can\'t measure RV, FRC or TLC','Obstructive: FEV1/FVC < 0.7','Restrictive: low TLC, normal/high ratio']},
+{u:'resp',t:'Gas exchange & oxygen transport',m:10,fig:o2,body:`
+<p>Gases move across the alveolar wall by <b>diffusion</b>: faster with a bigger surface area and a bigger pressure difference, slower with a thicker membrane (as in fibrosis).</p>
+<h3>Haemoglobin and the S-shaped curve</h3>
+<p>Each haemoglobin carries up to four O₂. Binding one makes the next easier, which gives the S-shaped curve. The flat top means saturation stays high even if alveolar O₂ dips a little. The steep middle lets tissues pull O₂ off quickly.</p>
+<p>A <b>right shift</b> means haemoglobin lets go of O₂ more easily. Causes: more <b>CO₂</b>, more <b>acid</b> (low pH), higher <b>temperature</b>, more <b>2,3-BPG</b>, and exercise — exactly what working muscle needs.</p>
+<h3>CO₂ transport</h3>
+<p>Most CO₂ (roughly 70%) travels as <b>bicarbonate</b>. The rest is bound to haemoglobin or dissolved.</p>
+<div class="note">Normal arterial blood gas: pH 7.35–7.45, PaCO₂ 35–45 mmHg, HCO₃⁻ 22–26 mEq/L.</div>`,
+key:['Right shift = easier O₂ unloading','Right shift causes: ↑CO₂, ↑acid, ↑temp, ↑2,3-BPG','Most CO₂ carried as bicarbonate','Normal pH 7.35–7.45']},
+{u:'resp',t:'V/Q matching & control of breathing',m:10,body:`
+<p>For gas exchange to work, <b>ventilation (V)</b> has to match <b>blood flow (Q)</b>.</p>
+<ul><li>Both V and Q are bigger at the <b>base</b> of the upright lung, but Q increases more. So V/Q is <b>highest at the apex</b> and lowest at the base.</li><li><b>Shunt (V/Q = 0)</b> — blood passes alveoli that get no air (e.g. pneumonia filling alveoli). Extra oxygen barely helps.</li><li><b>Dead space (V/Q → ∞)</b> — air reaches alveoli with no blood flow (e.g. pulmonary embolism).</li></ul>
+<p>The <b>A–a gradient</b> compares alveolar and arterial O₂. It's normal when low O₂ comes from breathing too little, and raised when the problem is V/Q mismatch, shunt or diffusion. It increases a bit with age.</p>
+<h3>Who controls breathing</h3>
+<ul><li>Rhythm comes from the <b>medulla</b> (with input from the pons).</li><li><b>Central chemoreceptors</b> (medulla) respond to CO₂, sensed as H⁺ in the cerebrospinal fluid. This is the main minute-to-minute driver.</li><li><b>Peripheral chemoreceptors</b> (carotid and aortic bodies) are the ones that sense <b>low O₂</b>, mainly when PaO₂ falls below about 60 mmHg. They also respond to CO₂ and H⁺.</li></ul>`,
+key:['V/Q highest at apex','Shunt doesn\'t fix with extra O₂','PE = dead space','CO₂ drives breathing; low-O₂ sensing is peripheral']});
+
+Q.push(
+['Irregularly irregular rhythm with no visible P waves?',['Atrial flutter','Atrial fibrillation','Sinus arrhythmia','Mobitz I'],1,'No P waves plus an irregularly irregular QRS is the signature of AF.','cv'],
+['PR interval lengthens beat by beat until a QRS is dropped. This is…',['Mobitz II','Third-degree block','Mobitz I (Wenckebach)','First-degree block'],2,'Progressive PR prolongation before a dropped beat = Wenckebach.','cv'],
+['Fixed PR interval with a sudden dropped beat suggests…',['Mobitz I','Mobitz II','Atrial fibrillation','Normal variant'],1,'Mobitz II has a constant PR and can progress to complete block.','cv'],
+['Crescendo–decrescendo systolic murmur radiating to the carotids?',['Mitral regurgitation','Aortic stenosis','Aortic regurgitation','Mitral stenosis'],1,'Aortic stenosis: right upper sternal border, spreads to the carotids.','cv'],
+['Holosystolic murmur at the apex radiating to the axilla?',['Mitral regurgitation','Aortic stenosis','VSD only','Mitral valve prolapse'],0,'MR is holosystolic, loudest at the apex, spreads to the axilla.','cv'],
+['Which murmur gets LOUDER with Valsalva?',['Aortic stenosis','Mitral regurgitation','Hypertrophic cardiomyopathy','Aortic regurgitation'],2,'Less preload narrows the outflow tract in HCM, so the murmur gets louder.','cv'],
+['Which part of the airway has no gas exchange?',['Alveoli','Respiratory bronchioles','Conducting zone','Alveolar ducts'],2,'The conducting zone is anatomic dead space.','resp'],
+['Quiet expiration is mainly driven by…',['Diaphragm contraction','Elastic recoil','External intercostals','Abdominal muscles'],1,'Quiet expiration is passive recoil of the lungs and chest wall.','resp'],
+['Which cells make surfactant?',['Type I pneumocytes','Type II pneumocytes','Alveolar macrophages','Club cells'],1,'Type II pneumocytes produce surfactant.','resp'],
+['FRC equals…',['TV + IRV','ERV + RV','VC + RV','TV + ERV'],1,'Functional residual capacity = expiratory reserve volume + residual volume.','resp'],
+['FEV1/FVC 0.55 with high TLC. Pattern?',['Restrictive','Obstructive','Normal','Mixed only'],1,'Low ratio + air trapping = obstructive.','resp'],
+['Which volume CANNOT be measured by simple spirometry?',['Tidal volume','Vital capacity','Residual volume','Inspiratory reserve'],2,'RV never leaves the lungs, so spirometry can\'t measure it (or FRC/TLC).','resp'],
+['Which shifts the O₂–Hb curve to the RIGHT?',['Low temperature','Alkalosis','High CO₂','Low 2,3-BPG'],2,'More CO₂ (and acid, heat, 2,3-BPG) shifts it right.','resp'],
+['Most CO₂ in blood is carried as…',['Dissolved gas','Carbaminohaemoglobin','Bicarbonate','Carbon monoxide'],2,'Roughly 70% travels as bicarbonate.','resp'],
+['Where in the upright lung is V/Q highest?',['Base','Middle','Apex','Equal everywhere'],2,'Blood flow drops off more than ventilation toward the apex.','resp'],
+['Hypoxaemia that barely improves with 100% O₂ suggests…',['Hypoventilation','Shunt','High altitude','Dead space'],1,'In a shunt the blood never meets the oxygen, so extra O₂ doesn\'t help much.','resp'],
+['The main receptors that sense LOW arterial O₂ are…',['Central chemoreceptors','Peripheral chemoreceptors','Stretch receptors','Baroreceptors'],1,'Carotid and aortic bodies sense low PaO₂.','resp'],
+['Normal arterial PaCO₂?',['20–30 mmHg','35–45 mmHg','50–60 mmHg','80–100 mmHg'],1,'Normal PaCO₂ is 35–45 mmHg.','resp']);
+
+F.push(['AF on ECG','Irregularly irregular, no P waves'],['Atrial flutter look','Sawtooth baseline'],['Mobitz I','PR lengthens, then dropped beat'],['Mobitz II','Fixed PR, sudden dropped beat'],['Third-degree block','P waves and QRS independent'],['AS murmur','Crescendo–decrescendo systolic → carotids'],['MR murmur','Holosystolic at apex → axilla'],['Opening snap + diastolic rumble','Mitral stenosis'],
+['Anatomic dead space','~150 mL (conducting zone)','resp'],['Main muscle of inspiration','Diaphragm','resp'],['Quiet expiration','Passive elastic recoil','resp'],['Surfactant made by','Type II pneumocytes','resp'],['Tidal volume','~500 mL','resp'],['FRC','ERV + RV','resp'],['VC','IRV + TV + ERV','resp'],['TLC','All four volumes (~6 L)','resp'],['Obstructive ratio','FEV1/FVC < 0.7','resp'],['Restrictive pattern','Low TLC, normal/high FEV1/FVC','resp'],['Right shift causes','↑CO₂, ↑H⁺, ↑temp, ↑2,3-BPG','resp'],['Right shift means','Easier O₂ unloading','resp'],['Main CO₂ transport form','Bicarbonate (~70%)','resp'],['Normal pH','7.35–7.45','resp'],['Normal HCO₃⁻','22–26 mEq/L','resp'],['V/Q highest at','Apex','resp'],['V/Q = 0','Shunt','resp'],['V/Q → ∞','Dead space (e.g. PE)','resp'],['Central chemoreceptors sense','CO₂ (via CSF H⁺)','resp'],['Peripheral chemoreceptors','Carotid & aortic bodies — low O₂, also CO₂/H⁺','resp']);
+L.forEach(l=>l.u=l.u||'cv');
+[1,0,0,3,3,3,1,1,1,1,2,2,2,3,4,4,4,4,5,5,5,5,1,1,6,6,6,6,6,7,7,7,8,8,8,8,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11].forEach((l,i)=>{if(F[i])F[i][3]=l});
+if(!S.v){const d={},c={},q={};for(const k in S.done)if(L[k])d[L[k].t]=1;for(const k in S.cards)if(F[k])c[CK(+k)]=S.cards[k];for(const k in S.quiz)if(Q[k])q[Q[k][0]]=S.quiz[k];S={v:2,done:d,cards:c,quiz:q};save(S)}
+const UO=['cv','resp'];
+L[0].fig=heartXS();L[0].fig2=circuit;{const a=L.find(l=>l.t.startsWith('Airways'));a.fig=lungs;a.fig2=airway;const g=L.find(l=>l.t.startsWith('Gas exchange'));g.fig=alveolus;g.fig2=o2;}Q.forEach(q=>q[4]=q[4]||'cv');F.forEach(f=>f[2]=f[2]||'cv');
+const CK=i=>F[i][2]+'|'+F[i][0];
+const GAP=[0,1,3,7,16,35]; // days per box
+const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const due=()=>F.map((c,i)=>i).filter(i=>!S.cards[CK(i)]||S.cards[CK(i)].due<=today());
+
+/* ---------- views ---------- */
+const gal=im=>!im||!im.length?'':`<figure class="gal ${im.length===1?'one':''}">${im.map(([s,c])=>`<button class="ph" data-zoom="${s}" data-cap="${c}"><img src="img/${s}.webp" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('')}<figcaption>Illustrations: <a href="https://smart.servier.com/" target="_blank" rel="noopener">Servier Medical Art</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (cropped). Tap to enlarge.</figcaption></figure>`;
+const app=document.getElementById('app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const doneN=u=>L.filter(l=>S.done[l.t]&&(!u||l.u===u)).length;
+const ofU=u=>L.map((l,i)=>i).filter(i=>L[i].u===u);
+const next=()=>{const i=L.findIndex(l=>!S.done[l.t]);return i<0?0:i};
+const unitList=u=>{const idx=ofU(u),c=UN[u],open=L[next()].u===u;return `<details class="ud" style="--uc:${c.c}" ${open?'open':''}><summary><span class="unithead">${ICON[u]}<span><b>Unit ${c.n} · ${c.name}</b><small>${doneN(u)} of ${idx.length} lessons done</small></span></span></summary><div class="lessons">${idx.map((i,k)=>`<button class="les ${S.done[L[i].t]?'done':''}" data-go="lesson-${i}"><span class="n">${S.done[L[i].t]?'✓':k+1}</span><span><b>${L[i].t}</b></span><span>${L[i].m} min</span></button>`).join('')}</div></details>`};
+const V={
+home(){return `<section class="band"><div class="wrap hero"><div><h1>Medical school, start to finish — free.</h1><p class="mut">Clear lessons, diagrams, exam-style questions and spaced-repetition flashcards. ${UO.length===UNITS.length?`All ${UNITS.length} units are open`:`${UO.length} of ${UNITS.length} units are open now`} — ${L.length} lessons, ${Q.length} questions, ${F.length} flashcards.</p><div class="bar" style="margin:16px 0 8px"><i style="width:${doneN()/L.length*100}%"></i></div><p class="small mut">${doneN()} of ${L.length} lessons done · ${due().length} cards due today</p><div class="row"><button class="pri" data-go="lesson-${next()}">${doneN()?'Continue':'Start'} learning</button><button data-go="cards">Review cards</button></div></div><div class="fig">${circuit}</div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2 style="margin-top:8px">Your units</h2>${UO.map(unitList).join('')}
+<h2 style="margin-top:44px">The full course</h2><p class="mut">Units unlock as they're written and reviewed.</p><div class="units">${UNITS.map((u,i)=>{const id=UO.find(x=>UN[x].n===i+1);if(!id)return `<div class="unit"><small>Unit ${i+1} · coming soon</small><b>${u[0]}</b><small>${u[1]}</small></div>`;return `<button class="unit live" style="--uc:${UN[id].c}" data-go="lesson-${ofU(id)[0]}"><small>Unit ${i+1} · open</small><b>${u[0]}</b><small>${ofU(id).length} lessons · ${Q.filter(q=>q[4]===id).length} questions · ${F.filter(f=>f[2]===id).length} cards</small></button>`}).join('')}</div></div></section>`},
+lesson(i){const l=L[i];if(!l)return V.home();const idx=ofU(l.u),k=idx.indexOf(i),nx=idx[k+1];return `<section class="band"><div class="reader"><p class="small mut">${UN[l.u].name} · Lesson ${k+1} of ${idx.length} · ${l.m} min</p><h1>${l.t}</h1>${gal(l.img)}${l.fig?`<div class="fig">${l.fig}</div>`:''}${l.body.replace(/<table/g,'<div class="scroll"><table').replace(/<\/table>/g,'</table></div>')}${l.fig2?`<div class="fig">${l.fig2}</div>`:''}<div class="key"><h3>Key points</h3><ul>${l.key.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="row"><button class="pri" data-done="${i}">${S.done[L[i].t]?'Completed ✓':'Mark complete'}</button>${nx!==undefined?`<button data-go="lesson-${nx}">Next lesson →</button>`:`<button data-go="practice-${UO.indexOf(l.u)+1}">Practice ${UN[l.u].name} →</button>`}<button data-lcards="${i}">Flashcards for this lesson</button><button data-go="home">All lessons</button></div></div></section>`},
+practice(n){if(n===undefined||isNaN(n))return `<section class="band"><div class="q"><h1>Practice questions</h1><p class="mut">Pick a set. Questions come in random order with an explanation after each one.</p><div class="picker">${UO.map((u,k)=>`<button data-go="practice-${k+1}" style="--uc:${UN[u].c};border-left:4px solid var(--uc)">${UN[u].name}<small>${Q.filter(q=>q[4]===u).length} questions</small></button>`).join('')}<button data-go="practice-0">Mixed<small>All ${Q.length} questions</small></button></div></div></section>`;
+const u=n?UO[n-1]:null;qi=0;score=0;picked=null;order=Q.map((q,i)=>i).filter(i=>!u||Q[i][4]===u).sort(()=>Math.random()-.5);return qView()},
+cards(){if(pend){const m=pend;pend=null;const ids=inSel();deck=m==='due'?ids.filter(isDue):ids.slice().sort(()=>Math.random()-.5);ci=0;flip=false;return cView()}return cPick()},
+search(){return `<section class="band"><div class="q"><h1>Search</h1><input type="search" id="sq" placeholder="Try ‘mitral’, ‘FRC’ or ‘troponin’" autocomplete="off"><div id="sr"><p class="small mut">Searches lessons and flashcards.</p></div></div></section>`},
+progress(){const a=Object.values(S.quiz);const right=a.filter(Boolean).length;const learned=Object.values(S.cards).filter(c=>c.box>=3).length;
+return `<section class="band"><div class="wrap"><h1>Your progress</h1><div class="stats"><div class="stat"><b>${doneN()}/${L.length}</b>lessons done</div><div class="stat"><b>${a.length?Math.round(right/a.length*100):0}%</b>question accuracy</div><div class="stat"><b>${a.length}/${Q.length}</b>questions tried</div><div class="stat"><b>${learned}/${F.length}</b>cards well learned</div></div>
+${UO.map(u=>`<h3 style="margin-top:20px">${UN[u].name}</h3>${ofU(u).map(i=>`<p>${S.done[L[i].t]?'✓':'○'} ${L[i].t}</p>`).join('')}`).join('')}
+<div class="row"><button data-reset>Reset all progress</button></div><p class="small mut">Saved in this browser only.</p></div></section>`}};
+
+let qi=0,score=0,order=[],picked=null;
+function qView(){if(qi>=order.length)return `<section class="band"><div class="q"><h1>${score} / ${order.length}</h1><p class="mut">Round finished. Wrong answers are worth re-reading in the lesson.</p><div class="row"><button class="pri" data-go="practice">Another set</button><button data-go="home">Back to lessons</button></div></div></section>`;
+const [s,o,a,e,u]=Q[order[qi]];return `<section class="band"><div class="q"><p class="small mut">${UN[u].name} · Question ${qi+1} of ${order.length} · score ${score}</p><div class="bar"><i style="width:${qi/order.length*100}%"></i></div><h2 style="margin-top:18px">${s}</h2>${o.map((t,k)=>`<button class="opt ${picked===null?'':k===a?'right':k===picked?'wrong':''}" data-opt="${k}" ${picked!==null?'disabled':''}>${t}</button>`).join('')}${picked!==null?`<div class="note" style="margin-top:12px"><b>${picked===a?'Correct.':'Not quite.'}</b> ${e}</div><div class="row"><button class="pri" data-next>Next →</button></div>`:''}</div></section>`}
+let deck=[],ci=0,flip=false;
+let cf={u:'all',l:-1},pend=null;
+const inSel=()=>F.map((f,i)=>i).filter(i=>(cf.u==='all'||F[i][2]===cf.u)&&(cf.l<0||F[i][3]===cf.l));
+const isDue=i=>!S.cards[CK(i)]||S.cards[CK(i)].due<=today();
+const selName=()=>cf.l>=0?L[cf.l].t:cf.u==='all'?'All courses':UN[cf.u].name+' · all lessons';
+function cPick(){const ids=inSel(),d=ids.filter(isDue).length,units=UO;
+const lessons=cf.u==='all'?'':`<h3 style="margin-top:22px">Lesson</h3><button class="deck ${cf.l<0?'on':''}" style="--uc:${UN[cf.u].c}" data-cl="-1"><b>All ${UN[cf.u].name} lessons</b><span>${F.filter(f=>f[2]===cf.u).length} cards</span></button>${ofU(cf.u).map(i=>{const c=F.map((f,k)=>k).filter(k=>F[k][3]===i);return `<button class="deck ${cf.l===i?'on':''}" style="--uc:${UN[cf.u].c}" data-cl="${i}"><span><b>${L[i].t}</b></span><span><em>${c.filter(isDue).length}</em> due · ${c.length}</span></button>`}).join('')}`;
+return `<section class="band"><div class="q"><h1>Flashcards</h1><p class="mut">Pick a course and a lesson, then study what's due or the whole set.</p><h3 style="margin-top:18px">Course</h3><div class="chips"><button class="chip ${cf.u==='all'?'on':''}" data-cu="all">All courses</button>${units.map(u=>`<button class="chip ${cf.u===u?'on':''}" data-cu="${u}">${UN[u].name}</button>`).join('')}</div>${lessons}
+<div class="sticky"><p class="small mut" style="margin:0 0 8px"><b style="color:var(--ink)">${esc(selName())}</b> · ${d} due of ${ids.length}</p><div class="row" style="margin:0"><button class="pri" data-study="due" ${d?'':'disabled'}>Study due (${d})</button><button data-study="all">Study all ${ids.length}</button></div></div></div></section>`}
+function startDeck(mode){const ids=inSel();deck=mode==='due'?ids.filter(isDue):ids.slice().sort(()=>Math.random()-.5);ci=0;flip=false;app.innerHTML=cView();window.scrollTo(0,0)}
+function cView(){if(!deck.length||ci>=deck.length)return `<section class="band"><div class="q"><h1>Deck done</h1><p class="mut">${esc(selName())} — nothing left due. Cards you know well come back after longer gaps (1, 3, 7, 16, then 35 days).</p><div class="row"><button class="pri" data-go="cards">Pick another deck</button><button data-study="all">Study this set again</button></div></div></section>`;
+
+const id=deck[ci],[f,b,u]=F[id],c=UN[u],box=(S.cards[CK(id)]||{box:0}).box;
+return `<section class="band"><div class="q"><p class="small mut"><button data-go="cards" style="min-height:36px;padding:0 12px;margin-right:8px">← Decks</button>${esc(selName())} · card ${ci+1} of ${deck.length}</p><div class="boxes" style="--uc:${c.c}" title="Memory strength">${[1,2,3,4,5].map(k=>`<i class="${k<=box?'on':''}"></i>`).join('')}</div>
+<button class="flash ${flip?'back':''}" data-flip style="--uc:${c.c}" aria-label="Flip card"><span class="top">${ICON[u]}<span>${c.name}</span><span>${flip?'Answer':'Question'}</span></span><span class="face"><span>${f}${flip?`<span class="ans">${b}</span>`:`<span class="hint">Tap to flip</span>`}</span></span>${WAVE[u]}<span class="fold"></span></button>
+${flip?`<div class="grade"><button data-grade="0">Again</button><button data-grade="1">Hard</button><button class="pri" data-grade="2">Got it</button></div>`:''}</div></section>`}
+
+function doSearch(q){const r=document.getElementById('sr');q=q.trim().toLowerCase();if(q.length<2){r.innerHTML='<p class="small mut">Type at least 2 letters.</p>';return}
+const hl=t=>esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`);
+const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+const les=L.map((l,i)=>{const t=strip(l.body+' '+l.key.join(' '));const p=t.toLowerCase().indexOf(q);return (l.t.toLowerCase().includes(q)||p>=0)?`<button class="hit" data-go="lesson-${i}"><b>${hl(l.t)}</b><small>${UN[l.u].name} lesson${p>=0?' · …'+hl(t.slice(Math.max(0,p-40),p+70))+'…':''}</small></button>`:''}).join('');
+const cs=F.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q)).map(f=>`<div class="hit" style="border:1px solid var(--line);border-radius:10px"><b>${hl(f[0])}</b><small>${hl(f[1])}</small></div>`).join('');
+r.innerHTML=(les?`<h3 style="margin-top:18px">Lessons</h3>${les}`:'')+(cs?`<h3 style="margin-top:18px">Flashcards</h3>${cs}`:'')||'<p class="mut">No matches.</p>'}
+
+function render(){const h=(location.hash||'#home').slice(1);const m=h.match(/^(.*?)(?:-(\d+))?$/);const v=m[1],n=m[2]===undefined?undefined:+m[2];
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='lesson'?'home':v)));
+app.innerHTML=v==='lesson'?V.lesson(n):v==='practice'?V.practice(n):(V[v]||V.home)();window.scrollTo(0,0);
+const sq=document.getElementById('sq');if(sq){sq.addEventListener('input',()=>doSearch(sq.value));sq.focus()}}
+const zm=document.getElementById('zoom');zm.addEventListener('click',()=>{zm.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')zm.hidden=true});
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.zoom){zm.querySelector('img').src='img/'+d.zoom+'.webp';zm.querySelector('img').alt=d.cap;zm.querySelector('figcaption').textContent=d.cap+' · Servier Medical Art, CC BY 4.0';zm.hidden=false;return}
+if(d.go){if(location.hash==='#'+d.go)render();else location.hash=d.go;return}
+if(d.done){S.done[L[+d.done].t]=1;save(S);render()}
+if(d.opt){picked=+d.opt;const id=order[qi];const ok=picked===Q[id][2];if(ok)score++;S.quiz[Q[id][0]]=ok;save(S);app.innerHTML=qView()}
+if('next' in d){picked=null;qi++;app.innerHTML=qView()}
+if('flip' in d){flip=!flip;app.innerHTML=cView()}
+if(d.grade){const i=deck[ci];const c=S.cards[CK(i)]||{box:0};const g=+d.grade;c.box=g===0?0:g===1?Math.max(1,c.box):Math.min(5,c.box+1);c.due=addDays(g===0?0:GAP[c.box]);S.cards[CK(i)]=c;save(S);if(g===0)deck.push(i);ci++;flip=false;app.innerHTML=cView()}
+if(d.cu){cf={u:d.cu,l:-1};app.innerHTML=cPick()}
+if(d.cl){cf.l=+d.cl;app.innerHTML=cPick()}
+if(d.study){startDeck(d.study)}
+if(d.lcards){const i=+d.lcards;cf={u:L[i].u,l:i};pend='all';if(location.hash==='#cards')render();else location.hash='cards'}
+if('reset' in d){if(t.dataset.arm){S={v:2,done:{},quiz:{},cards:{}};save(S);render();return}t.textContent='Tap again to confirm';t.dataset.arm=1}});
+document.addEventListener('keydown',e=>{if(!document.querySelector('.flash'))return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();flip=!flip;app.innerHTML=cView()}});
+window.addEventListener('hashchange',()=>{picked=null;render()});
+const wave=d=>`<svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const add=U=>{UN[U.id]={name:U.name,n:U.n,c:U.c};ICON[U.id]=U.icon;WAVE[U.id]=wave(U.wave);U.lessons.forEach(l=>{const li=L.length;L.push({u:U.id,t:l.t,m:l.m,fig:l.fig,fig2:l.fig2,img:l.img,body:l.body,key:l.key});(l.q||[]).forEach(q=>Q.push([q[0],q[1],q[2],q[3],U.id]));(l.f||[]).forEach(f=>F.push([f[0],f[1],U.id,li]))});if(!UO.includes(U.id))UO.push(U.id);UO.sort((a,b)=>UN[a].n-UN[b].n)};
+window.OM={lab,defs,add,img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){render()}};
+}
+</script>
+<script src="units/foundations.js"></script>
+<script src="units/renal.js"></script>
+<script src="units/gi.js"></script>
+<script src="units/endo.js"></script>
+<script src="units/neuro.js"></script>
+<script src="units/heme.js"></script>
+<script src="units/msk.js"></script>
+<script src="units/repro.js"></script>
+<script src="units/pharm.js"></script>
+<script src="units/clinical.js"></script>
+<script src="units/images.js"></script>
+<script>OM.start()</script>
+</body>
+</html>
