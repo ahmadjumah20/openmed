@@ -61,7 +61,7 @@ const d=document.createElement('div');d.className='menu';d.innerHTML=`<b></b><sm
 d.querySelector('button').onclick=async()=>{d.remove();await auth.signOut();OM.set({})};document.body.appendChild(d)};}
 document.addEventListener('click',e=>{const mn=document.querySelector('.menu');if(mn&&!mn.contains(e.target))mn.remove()});
 
-const merge=(a,b)=>{if(!b)return a;const o={v:2,done:Object.assign({},b.done,a.done),quiz:Object.assign({},b.quiz,a.quiz),cards:Object.assign({},b.cards)};
+const merge=(a,b)=>{if(!b)return a;const o={v:2,done:Object.assign({},b.done,a.done),quiz:Object.assign({},b.quiz,a.quiz),cards:Object.assign({},b.cards),cases:Object.assign({},b.cases,a.cases),days:Object.assign({},b.days),goal:a.goal||b.goal};for(const k in a.days||{})o.days[k]=Math.max(a.days[k],o.days[k]||0);
 for(const k in a.cards||{}){const x=a.cards[k],y=o.cards[k];if(!y||x.box>y.box||(x.box===y.box&&x.due>y.due))o.cards[k]=x}return o};
 const push=()=>{if(!user||!ready)return;clearTimeout(timer);timer=setTimeout(()=>{db.collection('users').doc(user.uid).set({name:nm(user),progress:OM.get(),updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{})},1500)};
 
