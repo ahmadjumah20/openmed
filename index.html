@@ -30,14 +30,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px)}.nl{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none}.nl::-webkit-scrollbar{display:none}
 nav b{flex:none;font-family:"Inter Tight",Inter,sans-serif;margin-right:auto;white-space:nowrap;font-size:17px}
 nav b i{color:var(--red);font-style:normal}
 nav a{flex:none;text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px}
 nav a.on{color:var(--ink);background:var(--card)}
 </style>
 <nav><div class="wrap"><b>Open<i>Med</i></b>
-<a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search" aria-label="Search">Search</a></div></nav>
+<div class="nl"><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search" aria-label="Search">Search</a></div><span id="acct"></span></div></nav>
 
 <main id="app"></main>
 <div id="zoom" hidden><figure><img alt=""><figcaption></figcaption></figure></div>
@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 /* ---------- storage (per-browser, safe) ---------- */
 let mem={};
 const load=()=>{try{return JSON.parse(localStorage.getItem('openmed')||'{}')}catch(e){return mem}};
-const save=s=>{mem=s;try{localStorage.setItem('openmed',JSON.stringify(s))}catch(e){}};
+const hooks=[];const store=s=>{mem=s;try{localStorage.setItem('openmed',JSON.stringify(s))}catch(e){}};const save=s=>{store(s);hooks.forEach(h=>{try{h(s)}catch(e){}})};
 let S=Object.assign({done:{},quiz:{},cards:{}},load());
 
 /* ---------- course roadmap ---------- */
@@ -404,7 +404,7 @@ const ofU=u=>L.map((l,i)=>i).filter(i=>L[i].u===u);
 const next=()=>{const i=L.findIndex(l=>!S.done[l.t]);return i<0?0:i};
 const unitList=u=>{const idx=ofU(u),c=UN[u],open=L[next()].u===u;return `<details class="ud" style="--uc:${c.c}" ${open?'open':''}><summary><span class="unithead">${ICON[u]}<span><b>Unit ${c.n} · ${c.name}</b><small>${doneN(u)} of ${idx.length} lessons done</small></span></span></summary><div class="lessons">${idx.map((i,k)=>`<button class="les ${S.done[L[i].t]?'done':''}" data-go="lesson-${i}"><span class="n">${S.done[L[i].t]?'✓':k+1}</span><span><b>${L[i].t}</b></span><span>${L[i].m} min</span></button>`).join('')}</div></details>`};
 const V={
-home(){return `<section class="band"><div class="wrap hero"><div><h1>Medical school, start to finish — free.</h1><p class="mut">Clear lessons, diagrams, exam-style questions and spaced-repetition flashcards. ${UO.length===UNITS.length?`All ${UNITS.length} units are open`:`${UO.length} of ${UNITS.length} units are open now`} — ${L.length} lessons, ${Q.length} questions, ${F.length} flashcards.</p><div class="bar" style="margin:16px 0 8px"><i style="width:${doneN()/L.length*100}%"></i></div><p class="small mut">${doneN()} of ${L.length} lessons done · ${due().length} cards due today</p><div class="row"><button class="pri" data-go="lesson-${next()}">${doneN()?'Continue':'Start'} learning</button><button data-go="cards">Review cards</button></div></div><div class="fig">${circuit}</div></div></section>
+home(){return `<section class="band"><div class="wrap hero"><div>${who?`<p class="small mut" style="margin:0 0 8px">Welcome back, <b style="color:var(--ink)">${esc(who.name.split(' ')[0])}</b></p>`:''}<h1>Medical school, start to finish — free.</h1><p class="mut">Clear lessons, diagrams, exam-style questions and spaced-repetition flashcards. ${UO.length===UNITS.length?`All ${UNITS.length} units are open`:`${UO.length} of ${UNITS.length} units are open now`} — ${L.length} lessons, ${Q.length} questions, ${F.length} flashcards.</p><div class="bar" style="margin:16px 0 8px"><i style="width:${doneN()/L.length*100}%"></i></div><p class="small mut">${doneN()} of ${L.length} lessons done · ${due().length} cards due today</p><div class="row"><button class="pri" data-go="lesson-${next()}">${doneN()?'Continue':'Start'} learning</button><button data-go="cards">Review cards</button></div></div><div class="fig">${circuit}</div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><h2 style="margin-top:8px">Your units</h2>${UO.map(unitList).join('')}
 <h2 style="margin-top:44px">The full course</h2><p class="mut">Units unlock as they're written and reviewed.</p><div class="units">${UNITS.map((u,i)=>{const id=UO.find(x=>UN[x].n===i+1);if(!id)return `<div class="unit"><small>Unit ${i+1} · coming soon</small><b>${u[0]}</b><small>${u[1]}</small></div>`;return `<button class="unit live" style="--uc:${UN[id].c}" data-go="lesson-${ofU(id)[0]}"><small>Unit ${i+1} · open</small><b>${u[0]}</b><small>${ofU(id).length} lessons · ${Q.filter(q=>q[4]===id).length} questions · ${F.filter(f=>f[2]===id).length} cards</small></button>`}).join('')}</div></div></section>`},
 lesson(i){const l=L[i];if(!l)return V.home();const idx=ofU(l.u),k=idx.indexOf(i),nx=idx[k+1];return `<section class="band"><div class="reader"><p class="small mut">${UN[l.u].name} · Lesson ${k+1} of ${idx.length} · ${l.m} min</p><h1>${l.t}</h1>${gal(l.img)}${l.fig?`<div class="fig">${l.fig}</div>`:''}${l.body.replace(/<table/g,'<div class="scroll"><table').replace(/<\/table>/g,'</table></div>')}${l.fig2?`<div class="fig">${l.fig2}</div>`:''}<div class="key"><h3>Key points</h3><ul>${l.key.map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -467,7 +467,7 @@ document.addEventListener('keydown',e=>{if(!document.querySelector('.flash'))ret
 window.addEventListener('hashchange',()=>{picked=null;render()});
 const wave=d=>`<svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 const add=U=>{UN[U.id]={name:U.name,n:U.n,c:U.c};ICON[U.id]=U.icon;WAVE[U.id]=wave(U.wave);U.lessons.forEach(l=>{const li=L.length;L.push({u:U.id,t:l.t,m:l.m,fig:l.fig,fig2:l.fig2,img:l.img,body:l.body,key:l.key});(l.q||[]).forEach(q=>Q.push([q[0],q[1],q[2],q[3],U.id]));(l.f||[]).forEach(f=>F.push([f[0],f[1],U.id,li]))});if(!UO.includes(U.id))UO.push(U.id);UO.sort((a,b)=>UN[a].n-UN[b].n)};
-window.OM={lab,defs,add,img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){render()}};
+let who=null;window.OM={lab,defs,add,img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){render()},get:()=>S,set(n){S=Object.assign({v:2,done:{},quiz:{},cards:{}},n);store(S);if(!document.querySelector('.flash,.opt'))render()},onSave(f){hooks.push(f)},setUser(u){who=u;if((location.hash||'#home')==='#home')render()}};
 }
 </script>
 <script src="units/foundations.js"></script>
@@ -482,5 +482,7 @@ window.OM={lab,defs,add,img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){r
 <script src="units/clinical.js"></script>
 <script src="units/images.js"></script>
 <script>OM.start()</script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
 </body>
 </html>
