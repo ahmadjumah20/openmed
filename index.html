@@ -20,39 +20,40 @@
 <meta name="twitter:description" content="12 units · 64 lessons · clinical cases · practice questions · flashcards.">
 <meta name="twitter:image" content="https://openmed-psi.vercel.app/og.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OpenMed">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE: calm, clinical, encouraging — a serious study tool, not a toy
-   IDEA: an anatomy atlas plate — arterial red, venous blue, white paper
-   PICTURE: the circulation drawn as a live circuit; each lesson gets its own plate
-   COLOUR+TYPE: white / ink, arterial #b3261e, venous #1f4e8c; Inter Tight + Inter
-   LAYOUT: sticky tab bar, roadmap of units, lesson reader, quiz, cards, progress */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191c,#eceef1);--mut:light-dark(#5b6168,#a3a9b1);--line:light-dark(#e3e5e8,#2b2f35);--card:light-dark(#f6f7f8,#1b1e22);--red:light-dark(#b3261e,#ff6b5f);--blue:light-dark(#1f4e8c,#7fb0ff);--ok:light-dark(#1d6b3a,#6fd39a)}
+/* Taste Skill system (the same as /welcome): palette built from OpenMed red #b3261e on warm off-white #f7f6f4,
+   type IBM Plex Sans + Mono (self-hosted), weights 400 and 500, sentence case, 44px tonal buttons,
+   hover steps and press scale, linked cards lift 2px. Venous blue stays for the diagrams. */
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f4,#1c1d1f);--ink:light-dark(#1c1d1f,#f7f6f4);--mut:light-dark(#666767,#9c9b9b);--line:light-dark(#e2e0dd,#333336);--card:light-dark(#efeeeb,#262628);--red:light-dark(#b3261e,#ff6b5f);--blue:light-dark(#1f4e8c,#7fb0ff);--ok:light-dark(#1f7a4d,#6fd39a);--hot:var(--red);--fd:"IBM Plex Sans",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.2,.8,.2,1);--tonal:color-mix(in oklab,var(--ink) 7%,var(--bg));--tonal-h:color-mix(in oklab,var(--ink) 13%,var(--bg))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fd);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fd);font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;margin:0 0 .4em}h3{letter-spacing:-.01em;line-height:1.25}
 h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
 html{scroll-padding-top:76px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button,a[data-btn]{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;transition:transform .12s,border-color .15s,background-color .15s}
+button,a[data-btn]{font:inherit;font-weight:500;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid transparent;background:var(--tonal);color:var(--ink);padding:0 18px;transition:transform .16s var(--ease),border-color .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)}
 a[data-btn]{display:inline-flex;align-items:center;text-decoration:none}
 button:active:not(:disabled),a[data-btn]:active{transform:scale(.98)}
-@media(hover:hover){button:hover:not(:disabled),a[data-btn]:hover{border-color:var(--mut)}.pri:hover:not(:disabled){filter:brightness(1.08)}.nl a:hover{color:var(--ink)}#logo:hover i{text-decoration:underline}}
+@media(hover:hover){button:hover:not(:disabled),a[data-btn]:hover{background:var(--tonal-h)}.pri:hover:not(:disabled){background:color-mix(in oklab,var(--red) 88%,#000);border-color:transparent}.lift:hover,.unit.live:hover,.cc:hover,.picker>*:hover,.les:hover,.deck:hover,.hit:hover,.ph:hover{transform:translateY(-2px);box-shadow:0 10px 24px -18px rgba(0,0,0,.45)}.nl a:hover{color:var(--ink)}#logo:hover i{text-decoration:underline}}
 button:disabled{opacity:.6;cursor:default}
-.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:10px}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:500;text-decoration:none}.skip:focus{top:10px}
 #app:focus{outline:none}
 .stat b,.tg b,.ts b,.streak span,.les span:last-child{font-variant-numeric:tabular-nums}
 button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+:is(button,a).pri{background:var(--red);border-color:transparent;color:#fff;font-weight:500}
 .mut{color:var(--mut)}.small{font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -61,22 +62,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px)}.nl{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none}.nl::-webkit-scrollbar{display:none}
-nav b{flex:none;font-family:"Inter Tight",Inter,sans-serif;margin-right:auto;white-space:nowrap;font-size:17px}
+nav .wrap{display:flex;gap:6px;align-items:center;min-height:64px;padding:6px max(5vw,16px)}@media(max-width:760px){nav .wrap{min-height:56px}}.nl{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none}.nl::-webkit-scrollbar{display:none}
+nav b{flex:none;font-family:var(--fd);margin-right:auto;white-space:nowrap;font-size:17px}
 nav b i{color:var(--red);font-style:normal}
-.nl a{flex:none;text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px}
+.nl a{flex:none;text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:10px;font-weight:500;font-size:15px;transition:color .2s var(--ease),background-color .2s var(--ease)}
 .nl a.on{color:var(--ink);background:var(--card)}
-#logo{color:inherit;text-decoration:none;display:inline-block;padding:8px 0}
+#logo{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:9px;padding:8px 0;font-weight:500;letter-spacing:-.01em;font-size:19px}.mk{width:20px;height:20px;background:var(--red);-webkit-mask:var(--mkm) center/contain no-repeat;mask:var(--mkm) center/contain no-repeat;--mkm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='4.5'/%3E%3Ccircle cx='6.5' cy='17.5' r='4.5'/%3E%3Crect x='13' y='13' width='9' height='9' rx='1.5'/%3E%3C/svg%3E")}
 .burger{display:none;flex:none;width:44px;height:44px;padding:0;border-radius:10px;place-items:center;background:var(--card)}.burger svg{width:22px;height:22px}
-.streak{flex:none;display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px;padding:6px 11px;border-radius:999px;background:var(--card);color:var(--mut);text-decoration:none;min-height:36px}.streak.hot{color:#ea580c}.streak svg{width:18px;height:18px}
+.streak{flex:none;display:flex;align-items:center;gap:4px;font-weight:500;font-size:15px;padding:6px 11px;border-radius:999px;background:var(--card);color:var(--mut);text-decoration:none;min-height:36px}.streak.hot{color:var(--hot)}.streak svg{width:18px;height:18px}
 #mnav{overscroll-behavior:contain;position:fixed;top:61px;left:0;right:0;z-index:25;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 22px 30px -22px rgba(0,0,0,.6);max-height:calc(100vh - 61px);overflow:auto}#mnav[hidden]{display:none}
-#mnav a,#mnav button{display:flex;width:100%;padding:14px 12px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;color:var(--ink);background:none;border:0;min-height:52px;align-items:center;text-align:left}
+#mnav a,#mnav button{display:flex;width:100%;padding:14px 12px;border-radius:12px;font-weight:500;font-size:17px;text-decoration:none;color:var(--ink);background:none;border:0;min-height:52px;align-items:center;text-align:left}
 #mnav a.on{background:var(--card)}#mnav hr{border:0;border-top:1px solid var(--line);margin:6px 0}
 @media(max-width:760px){.nl{display:none}.burger{display:grid}}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:90vw;text-align:center}#toast[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:500;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:90vw;text-align:center}#toast[hidden]{display:none}
 </style>
 <a class="skip" href="#app" id="skiplink">Skip to content</a>
-<nav><div class="wrap"><b translate="no"><a href="#home" id="logo" aria-label="OpenMed home">Open<i>Med</i></a></b>
+<nav><div class="wrap"><b translate="no"><a href="#home" id="logo" aria-label="OpenMed home"><span class="mk" aria-hidden="true"></span>OpenMed</a></b>
 <div class="nl"><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cases" data-v="cases">Cases</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search">Search</a></div><a href="#home" class="streak" id="stk" aria-label="Daily streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.2-1.2 4.8-2.6 6.6C8 10.4 7 12 7 14.3A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.2c0-2-.9-3.4-1.9-4.6-.3 1.2-1 2.1-2 2.4.5-2.9-.3-6.6-1.1-10.1zm0 20a7.5 7.5 0 0 1-7.5-7.6c0-3.1 1.5-5.2 3-7 1.3-1.6 2.6-3 2-5.4h.1C14 4 18.5 8.6 18.5 14.4A7.4 7.4 0 0 1 12 22z"/></svg><span>0</span></a><span id="acct"></span><button class="burger" id="bgr" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>
 <div id="mnav" hidden><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cases" data-v="cases">Cases</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search">Search</a><hr><button data-install>Install app on your phone</button></div>
 <div id="toast" hidden role="status"></div>
@@ -96,7 +97,7 @@ nav b i{color:var(--red);font-style:normal}
 .unit small{display:block;color:var(--mut);font-size:13px}
 .lessons{display:grid;gap:10px;margin-top:16px}
 .les{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:14px 16px;min-height:64px;background:var(--bg)}
-.les .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:700;border:1px solid var(--line)}
+.les .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:500;border:1px solid var(--line)}
 .les.done .n{background:var(--ok);color:#fff;border-color:var(--ok)}
 .les span:last-child{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
 .note{border-left:3px solid var(--blue);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
@@ -112,12 +113,12 @@ nav b i{color:var(--red);font-style:normal}
 .opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
 .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
 .flash{position:relative;overflow:hidden;width:100%;min-height:290px;border-radius:20px;border:1px solid var(--line);background:var(--bg);padding:0;text-align:left;display:flex;flex-direction:column;box-shadow:0 14px 30px -20px rgba(0,0,0,.45)}
-.flash .top{display:flex;align-items:center;gap:8px;padding:11px 18px;background:var(--uc);color:#fff;font-size:13px;font-weight:600}
+.flash .top{display:flex;align-items:center;gap:8px;padding:11px 18px;background:var(--uc);color:#fff;font-size:13px;font-weight:500}
 .flash .top svg{width:18px;height:18px;flex:none}
 .flash .top span:last-child{margin-left:auto;opacity:.85}
-.flash .face{flex:1;display:grid;place-items:center;text-align:center;padding:26px 22px 64px;font:700 clamp(20px,3vw,26px)/1.25 "Inter Tight",Inter,sans-serif}
-.flash .ans{display:block;margin-top:14px;font:600 18px/1.45 Inter,sans-serif;color:var(--uc);animation:fade .35s}
-.flash .hint{display:block;margin-top:12px;font:400 14px Inter,sans-serif;color:var(--mut)}
+.flash .face{flex:1;display:grid;place-items:center;text-align:center;padding:26px 22px 64px;font:500 clamp(20px,3vw,26px)/1.25 var(--fd)}
+.flash .ans{display:block;margin-top:14px;font:500 18px/1.45 var(--fd);color:var(--uc);animation:fade .35s}
+.flash .hint{display:block;margin-top:12px;font:400 14px var(--fd);color:var(--mut)}
 .flash .wave{position:absolute;left:0;right:0;bottom:14px;height:34px;width:100%;opacity:.3;color:var(--uc)}
 .flash .fold{position:absolute;right:0;bottom:0;width:30px;height:30px;background:linear-gradient(135deg,transparent 50%,color-mix(in srgb,var(--uc) 30%,var(--card)) 50%)}
 .flash.back{background:color-mix(in srgb,var(--uc) 6%,var(--bg))}
@@ -125,39 +126,44 @@ nav b i{color:var(--red);font-style:normal}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
-.picker>*{min-height:96px;text-align:left;padding:16px;background:var(--bg);font-weight:700}
+.picker>*{min-height:96px;text-align:left;padding:16px;background:var(--bg);font-weight:500}
 .picker small{display:block;color:var(--mut);font-weight:400}
-input[type=search]{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+input[type=search]{width:100%;font:16px var(--fd);padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
 .hit{display:block;width:100%;text-align:left;padding:12px 16px;margin:8px 0;background:var(--bg);height:auto}
 .hit small{display:block;color:var(--mut);font-size:14px}
 mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:3px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}.chip{border-radius:999px;padding:0 18px;background:var(--bg)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.deck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;margin:8px 0;background:var(--bg)}.deck.on{border-color:var(--uc);box-shadow:inset 4px 0 0 var(--uc)}.deck span:last-child{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}.deck em{font-style:normal;color:var(--uc);font-weight:700}
+.deck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;margin:8px 0;background:var(--bg)}.deck.on{border-color:var(--uc);box-shadow:inset 4px 0 0 var(--uc)}.deck span:last-child{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}.deck em{font-style:normal;color:var(--uc);font-weight:500}
 .sticky{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);margin-top:16px}
 .ud{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}.ud summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:56px}.ud summary::-webkit-details-marker{display:none}.ud[open] summary{border-bottom:1px solid var(--line)}.ud .lessons{padding:0 12px 12px}.ud small{display:block;color:var(--mut);font-size:13px;font-weight:400}
 .unit.live{text-align:left;height:auto;display:block;border-color:var(--uc)}
-.scroll{overflow-x:auto;max-width:100%}.reader table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.reader th,.reader td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}.reader th{font-weight:700}
+.scroll{overflow-x:auto;max-width:100%}.reader table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.reader th,.reader td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}.reader th{font-weight:500}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:18px 0 22px}.gal figcaption{grid-column:1/-1;font-size:13px;color:var(--mut)}.gal figcaption a{color:inherit}
 .ph{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;height:auto;display:flex;flex-direction:column;gap:8px;align-items:center;cursor:zoom-in}.ph img{width:100%;height:220px;object-fit:contain}.gal.one .ph img{height:min(60vw,380px)}.ph span{font-size:13px;color:#4a4f55;text-align:center;line-height:1.3}
 #zoom{position:fixed;inset:0;overscroll-behavior:contain;z-index:20;background:rgba(10,12,15,.86);display:grid;place-items:center;padding:20px;cursor:zoom-out}#zoom[hidden]{display:none}#zoom figure{margin:0;background:#fff;border-radius:16px;padding:16px;max-width:min(94vw,900px);max-height:92vh;display:flex;flex-direction:column;gap:10px}#zoom img{max-width:100%;max-height:calc(92vh - 80px);object-fit:contain}#zoom figcaption{color:#333;font-size:14px;text-align:center}
 .today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 28px;background:var(--card)}
 @media(max-width:640px){.today{grid-template-columns:1fr}}
-.tg,.ts{display:flex;gap:14px;align-items:center}.tg b,.ts b{font:700 22px/1.1 "Inter Tight",Inter,sans-serif;display:block}.tg small,.ts small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
-.ring{width:74px;height:74px;flex:none}.ts svg{width:44px;height:44px;flex:none;color:var(--mut)}.ts.hot svg{color:#ea580c}
-.week{display:flex;gap:6px;margin-top:8px}.week i{width:22px;height:22px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:600 10px Inter;font-style:normal;color:var(--mut)}.week i.on{background:#ea580c;color:#fff}.week i.td{outline:2px solid var(--ink);outline-offset:1px}
+.tg,.ts{display:flex;gap:14px;align-items:center}.tg b,.ts b{font:500 22px/1.1 var(--fd);display:block}.tg small,.ts small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.ring{width:74px;height:74px;flex:none}.ts svg{width:44px;height:44px;flex:none;color:var(--mut)}.ts.hot svg{color:var(--hot)}
+.week{display:flex;gap:6px;margin-top:8px}.week i{width:22px;height:22px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:500 10px var(--fm);font-style:normal;color:var(--mut)}.week i.on{background:var(--hot);color:#fff}.week i.td{outline:2px solid var(--ink);outline-offset:1px}
 .tq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tq span{font-size:14px;color:var(--mut);margin-right:4px}.tq .chip{min-height:38px}
 .tb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:18px}
-.cc{display:block;text-align:left;height:auto;padding:16px;background:var(--bg);border-left:4px solid var(--uc)}.cc small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}.cc .ok{color:var(--ok);font-weight:700}
+.cc{display:block;text-align:left;height:auto;padding:16px;background:var(--bg);border-left:4px solid var(--uc)}.cc small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}.cc .ok{color:var(--ok);font-weight:500}
 .pt{border:1px solid var(--line);border-left:4px solid var(--uc);border-radius:14px;padding:16px 18px;background:var(--card);margin:16px 0}.pt h3{margin:0 0 6px}
 .vit{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.vit span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
-.stp{margin:18px 0}.stp .lbl{font-size:13px;font-weight:700;color:var(--uc);text-transform:none}
+.stp{margin:18px 0}.stp .lbl{font-size:13px;font-weight:500;color:var(--uc);text-transform:none}
 .dx{border-radius:14px;padding:18px;background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid var(--ok);margin:18px 0}
 #inst{position:fixed;inset:0;overscroll-behavior:contain;z-index:45;background:rgba(10,12,15,.6);display:grid;place-items:center;padding:16px}#inst[hidden]{display:none}#inst .ab{background:var(--bg);border-radius:20px;padding:24px;width:min(420px,100%);border:1px solid var(--line)}#inst ol{padding-left:20px}#inst li{margin:8px 0}
 .unithead{display:flex;align-items:center;gap:10px}.unithead svg{width:26px;height:26px;color:var(--uc)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.stat{background:var(--card);border-radius:14px;padding:16px}.stat b{display:block;font:700 clamp(28px,4vw,40px) "Inter Tight"}
+.stat{background:var(--card);border-radius:14px;padding:16px}.stat b{display:block;font:500 clamp(28px,4vw,40px) var(--fd)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.les,.opt,.hit,.deck,.cc,.picker>*,.chip,.unit.live,.grade>*{border-color:var(--line)}
+.les,.opt,.hit,.deck,.cc,.picker>*,.unit.live,.ph{transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease)}
+.opt.right{border-color:var(--ok)}.opt.wrong{border-color:var(--red)}.deck.on{border-color:var(--uc)}.unit.live{border-color:var(--uc)}.chip.on{border-color:var(--ink)}
+.les .n,.stat b,.tg b,.ts b{font-variant-numeric:tabular-nums}
+.stp .lbl,.flash .top span:last-child,.deck span:last-child{font-family:var(--fd)}
 </style>
 
 <footer class="band"><div class="wrap">OpenMed is a free study project. It's for learning only — not medical advice, and not a substitute for your school's curriculum. Every lesson should be reviewed by a qualified clinician or educator before it's relied on. Sign in to sync your progress across devices.</div></footer>
@@ -188,9 +194,9 @@ const UNITS=[
 /* ---------- diagrams ---------- */
 const circuit=`<svg viewBox="0 0 520 340" role="img" aria-label="Diagram of blood flow through the heart, lungs and body">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<rect x="190" y="18" width="140" height="54" rx="14" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="260" y="51" text-anchor="middle" font-weight="700" fill="var(--ink)">Lungs</text>
-<rect x="190" y="268" width="140" height="54" rx="14" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="260" y="301" text-anchor="middle" font-weight="700" fill="var(--ink)">Body</text>
-<g font-weight="700" font-size="15">
+<rect x="190" y="18" width="140" height="54" rx="14" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="260" y="51" text-anchor="middle" font-weight="500" fill="var(--ink)">Lungs</text>
+<rect x="190" y="268" width="140" height="54" rx="14" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="260" y="301" text-anchor="middle" font-weight="500" fill="var(--ink)">Body</text>
+<g font-weight="500" font-size="15">
 <rect x="120" y="110" width="110" height="56" rx="12" fill="var(--blue)"/><text x="175" y="143" text-anchor="middle" fill="#fff">RA</text>
 <rect x="120" y="182" width="110" height="56" rx="12" fill="var(--blue)"/><text x="175" y="215" text-anchor="middle" fill="#fff">RV</text>
 <rect x="290" y="110" width="110" height="56" rx="12" fill="var(--red)"/><text x="345" y="143" text-anchor="middle" fill="#fff">LA</text>
@@ -206,7 +212,7 @@ const circuit=`<svg viewBox="0 0 520 340" role="img" aria-label="Diagram of bloo
 const ecg=`<svg viewBox="0 0 520 260" role="img" aria-label="One ECG beat with P wave, QRS complex and T wave labelled">
 <g stroke="var(--line)">${Array.from({length:27},(_,i)=>`<line x1="${i*20}" y1="0" x2="${i*20}" y2="260"/>`).join('')}${Array.from({length:14},(_,i)=>`<line x1="0" y1="${i*20}" x2="520" y2="${i*20}"/>`).join('')}</g>
 <path d="M0 170H60Q80 140 100 170H140L150 182L170 50L188 200L198 170H250Q285 115 320 170H520" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/>
-<g font-weight="700" font-size="16" fill="var(--ink)" text-anchor="middle"><text x="80" y="132">P</text><text x="170" y="38">QRS</text><text x="285" y="106">T</text></g>
+<g font-weight="500" font-size="16" fill="var(--ink)" text-anchor="middle"><text x="80" y="132">P</text><text x="170" y="38">QRS</text><text x="285" y="106">T</text></g>
 <g font-size="12" fill="var(--mut)"><path d="M62 225H150" stroke="var(--blue)" stroke-width="2"/><text x="106" y="245" text-anchor="middle">PR interval</text>
 <path d="M148 215H198" stroke="var(--blue)" stroke-width="2"/><text x="173" y="208" text-anchor="middle">QRS</text>
 <path d="M148 250H322" stroke="var(--mut)" stroke-dasharray="4 4"/><text x="400" y="250">QT interval</text></g></svg>`;
@@ -223,14 +229,14 @@ const vessels=p=>`<g fill="none" stroke-linecap="round">
 <path d="M392 140C392 110 392 80 380 60C360 28 300 30 284 60C270 88 272 150 276 212" stroke="#6e1611" stroke-width="38"/><path d="M392 140C392 110 392 80 380 60C360 28 300 30 284 60C270 88 272 150 276 212" stroke="#c2392f" stroke-width="31"/><path d="M290 70C300 48 340 44 360 58" stroke="#fff" stroke-opacity=".28" stroke-width="6"/>
 <path d="M405 148H446M405 182H446" stroke="#c2392f" stroke-width="16"/></g>`;
 const outer=p=>`<path d="${HEART}" fill="url(#${p}m)" stroke="#5e1a16" stroke-width="2"/><ellipse cx="190" cy="168" rx="56" ry="24" transform="rotate(-28 190 168)" fill="#fff" opacity=".13"/>`;
-const lab=(x,y,t,lx,ly,anchor)=>{const w=t.length*7.4,ex=anchor==='end'?x-w-8:x+w+8;return `<path d="M${lx} ${ly}L${ex} ${y-5}" stroke="var(--mut)" stroke-width="1.2"/><circle cx="${lx}" cy="${ly}" r="3" fill="var(--ink)"/><text x="${x}" y="${y}" text-anchor="${anchor||'start'}" font-size="13" font-weight="600" fill="var(--ink)">${t}</text>`};
+const lab=(x,y,t,lx,ly,anchor)=>{const w=t.length*7.4,ex=anchor==='end'?x-w-8:x+w+8;return `<path d="M${lx} ${ly}L${ex} ${y-5}" stroke="var(--mut)" stroke-width="1.2"/><circle cx="${lx}" cy="${ly}" r="3" fill="var(--ink)"/><text x="${x}" y="${y}" text-anchor="${anchor||'start'}" font-size="13" font-weight="500" fill="var(--ink)">${t}</text>`};
 const heartXS=()=>{const p='hx';return `<svg viewBox="-90 0 700 420" role="img" aria-label="Cross-section of the heart showing four chambers, valves and great vessels">${defs(p)}${vessels(p)}${outer(p)}
 <path d="M150 150C128 170 126 225 150 250C175 268 214 258 228 232C238 205 228 165 205 150C188 140 166 140 150 150Z" fill="url(#${p}b)"/>
 <path d="M150 272C160 315 215 350 280 366C268 330 258 300 258 270C256 254 244 246 228 254C204 266 172 270 150 272Z" fill="url(#${p}b)"/>
 <path d="M300 130C320 112 372 112 396 132C412 148 410 186 390 200C366 214 320 212 304 196C290 180 288 148 300 130Z" fill="url(#${p}r)"/>
 <path d="M290 245C300 225 345 218 375 232C398 246 400 290 385 320C370 348 340 370 318 378C312 350 300 320 292 296C286 278 284 258 290 245Z" fill="url(#${p}r)"/>
 <g stroke="#f6e9dc" stroke-width="3.5" stroke-linecap="round"><path d="M186 256L198 278M220 250L212 274M318 204L328 230M350 206L344 232M266 214L272 226M284 214L278 226"/></g>
-<g fill="#fff" font-weight="700" font-size="16" text-anchor="middle"><text x="180" y="205">RA</text><text x="214" y="300">RV</text><text x="352" y="166">LA</text><text x="340" y="298">LV</text></g>
+<g fill="#fff" font-weight="500" font-size="16" text-anchor="middle"><text x="180" y="205">RA</text><text x="214" y="300">RV</text><text x="352" y="166">LA</text><text x="340" y="298">LV</text></g>
 <g>${lab(-82,40,'Superior vena cava',152,60)}${lab(-82,96,'Pulmonary trunk',150,76)}${lab(-82,262,'Tricuspid valve',188,266)}${lab(-82,410,'Inferior vena cava',158,400)}${lab(602,26,'Aorta',372,40,'end')}${lab(602,140,'Pulmonary veins',440,150,'end')}${lab(602,238,'Mitral valve',338,218,'end')}${lab(602,330,'Septum',276,320,'end')}${lab(602,392,'Apex',330,392,'end')}</g></svg>`};
 const conduction=(()=>{const p='cd';return `<svg viewBox="-90 0 700 420" role="img" aria-label="Heart with the conduction system drawn on it, from SA node to Purkinje fibres">${defs(p)}${vessels(p)}${outer(p)}
 <g opacity=".55"><path d="M150 150C128 170 126 225 150 250C175 268 214 258 228 232C238 205 228 165 205 150C188 140 166 140 150 150Z" fill="url(#${p}b)"/><path d="M150 272C160 315 215 350 280 366C268 330 258 300 258 270C256 254 244 246 228 254C204 266 172 270 150 272Z" fill="url(#${p}b)"/><path d="M300 130C320 112 372 112 396 132C412 148 410 186 390 200C366 214 320 212 304 196C290 180 288 148 300 130Z" fill="url(#${p}r)"/><path d="M290 245C300 225 345 218 375 232C398 246 400 290 385 320C370 348 340 370 318 378C312 350 300 320 292 296C286 278 284 258 290 245Z" fill="url(#${p}r)"/></g>
@@ -256,7 +262,7 @@ const lungs=(()=>`<svg viewBox="-90 0 700 420" role="img" aria-label="Front view
 <path d="M214 178L180 160M214 178L190 236M214 178L214 290M310 184L346 164M310 184L338 250M310 184L310 300" stroke-width="8"/>
 <path d="M180 160L150 140M180 160L160 190M190 236L150 240M190 236L170 280M214 290L180 330M214 290L222 340M346 164L376 146M346 164L370 196M338 250L380 262M338 250L356 300M310 300L340 340M310 300L300 346" stroke-width="4"/></g>
 <g stroke="#c9b9a8" stroke-width="2">${[34,48,62,76,90,104,118].map(y=>`<path d="M250 ${y}H270"/>`).join('')}</g>
-<g font-weight="700" font-size="14" fill="#5a1b16" text-anchor="middle"><text x="168" y="190">upper</text><text x="140" y="262">middle</text><text x="160" y="350">lower</text><text x="368" y="210">upper</text><text x="372" y="340">lower</text></g>
+<g font-weight="500" font-size="14" fill="#5a1b16" text-anchor="middle"><text x="168" y="190">upper</text><text x="140" y="262">middle</text><text x="160" y="350">lower</text><text x="368" y="210">upper</text><text x="372" y="340">lower</text></g>
 <g>${lab(-82,40,'Trachea',250,60)}${lab(-82,100,'Right lung · 3 lobes',140,136)}${lab(602,100,'Left lung · 2 lobes',380,136,'end')}${lab(602,30,'Cartilage rings',270,48,'end')}${lab(-82,218,'Horizontal fissure',126,214)}${lab(602,250,'Cardiac notch',306,286,'end')}${lab(602,180,'Main bronchus',304,178,'end')}</g></svg>`)();
 const alveolus=(()=>`<svg viewBox="-90 0 700 380" role="img" aria-label="Close-up of one alveolus and a capillary, with oxygen moving into blood and carbon dioxide moving out">
 <defs><radialGradient id="av" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff6f3"/><stop offset="1" stop-color="#f5c9c2"/></radialGradient></defs>
@@ -267,7 +273,7 @@ const alveolus=(()=>`<svg viewBox="-90 0 700 380" role="img" aria-label="Close-u
 <g fill="#b3261e" stroke="#7a1f19">${[[60,312],[140,294],[230,288],[320,292],[410,304],[480,314]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="10"/>`).join('')}</g>
 <g stroke-width="4" fill="none" stroke-linecap="round"><g stroke="#b3261e"><path d="M190 200V262" marker-end="url(#oa)"/><path d="M250 206V264" marker-end="url(#oa)"/></g><g stroke="#1f4e8c"><path d="M300 262V204" marker-end="url(#ob)"/></g></g>
 <defs><marker id="oa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="ob" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e8c"/></marker></defs>
-<g font-weight="700" font-size="14"><text x="160" y="232" fill="#b3261e">O₂</text><text x="310" y="234" fill="#1f4e8c">CO₂</text><text x="230" y="60" text-anchor="middle" fill="#7a3b35">alveolar air</text></g>
+<g font-weight="500" font-size="14"><text x="160" y="232" fill="#b3261e">O₂</text><text x="310" y="234" fill="#1f4e8c">CO₂</text><text x="230" y="60" text-anchor="middle" fill="#7a3b35">alveolar air</text></g>
 <g>${lab(602,40,'Type I pneumocyte · thin wall',332,110,'end')}${lab(-82,30,'Type II pneumocyte',140,80)}<text x="-82" y="48" font-size="12" fill="var(--mut)">makes surfactant</text>${lab(602,140,'Surfactant layer',336,150,'end')}${lab(602,190,'Alveolar macrophage',220,128,'end')}${lab(-82,250,'Capillary + red cells',52,300)}${lab(602,250,'Very thin barrier',236,274,'end')}</g></svg>`)();
 /* ---------- lessons ---------- */
 const L=[
@@ -346,20 +352,20 @@ const WAVE={cv:'<svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none
 resp:'<svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C25 4 50 4 75 24S125 44 150 24 200 4 225 24 275 44 300 24 350 4 375 24 400 34 400 34" fill="none" stroke="currentColor" stroke-width="2"/></svg>'};
 const beat=x=>`L${x} 60L${x+6} 66L${x+14} 14L${x+22} 76L${x+28} 60`;
 const strips=`<svg viewBox="0 0 520 250" role="img" aria-label="Normal sinus rhythm compared with atrial fibrillation">
-<text x="10" y="22" font-weight="700" fill="var(--ink)">Sinus rhythm — regular, P before every QRS</text>
+<text x="10" y="22" font-weight="500" fill="var(--ink)">Sinus rhythm — regular, P before every QRS</text>
 <path d="M0 60${[30,150,270,390].map(x=>`L${x} 60Q${x+10} 48 ${x+20} 60L${x+36} 60${beat(x+36)}L${x+70} 60Q${x+85} 40 ${x+100} 60`).join('')}L520 60" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round" transform="translate(0,10)"/>
-<text x="10" y="152" font-weight="700" fill="var(--ink)">Atrial fibrillation — irregularly irregular, no P waves</text>
+<text x="10" y="152" font-weight="500" fill="var(--ink)">Atrial fibrillation — irregularly irregular, no P waves</text>
 <path d="M0 60${[20,95,140,250,300,410,470].map((x,i)=>`L${x} ${60+(i%2?3:-3)}L${x+5} 57${beat(x+8)}L${x+40} ${60+(i%2?-3:3)}`).join('')}L520 60" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round" transform="translate(0,140)"/></svg>`;
 const airway=`<svg viewBox="0 0 520 320" role="img" aria-label="Airway tree from trachea to alveoli">
 <g fill="none" stroke="var(--blue)" stroke-linecap="round"><path d="M200 20V90" stroke-width="16"/><path d="M200 90L130 150M200 90L270 150" stroke-width="11"/><path d="M130 150L95 205M130 150L160 205M270 150L240 205M270 150L305 205" stroke-width="7"/><path d="M95 205L80 250M95 205L110 250M160 205L150 250M160 205L175 250M240 205L228 250M240 205L255 250M305 205L292 250M305 205L320 250" stroke-width="4"/></g>
 <g fill="color-mix(in srgb,var(--red) 30%,var(--card))" stroke="var(--red)" stroke-width="1.5">${[80,110,150,175,228,255,292,320].map(x=>`<circle cx="${x}" cy="262" r="9"/><circle cx="${x-7}" cy="278" r="7"/><circle cx="${x+7}" cy="278" r="7"/>`).join('')}</g>
 <path d="M350 20V215" stroke="var(--mut)" stroke-width="2"/><path d="M350 230V295" stroke="var(--red)" stroke-width="2"/>
-<g font-size="13" fill="var(--ink)"><text x="362" y="40" font-weight="700">Conducting zone</text><text x="362" y="60" fill="var(--mut)">trachea → bronchi →</text><text x="362" y="78" fill="var(--mut)">terminal bronchioles</text><text x="362" y="98" fill="var(--mut)">no gas exchange</text><text x="362" y="118" fill="var(--mut)">(anatomic dead space)</text>
-<text x="362" y="250" font-weight="700">Respiratory zone</text><text x="362" y="270" fill="var(--mut)">respiratory bronchioles,</text><text x="362" y="288" fill="var(--mut)">alveolar ducts, alveoli</text><text x="214" y="40">trachea</text></g></svg>`;
+<g font-size="13" fill="var(--ink)"><text x="362" y="40" font-weight="500">Conducting zone</text><text x="362" y="60" fill="var(--mut)">trachea → bronchi →</text><text x="362" y="78" fill="var(--mut)">terminal bronchioles</text><text x="362" y="98" fill="var(--mut)">no gas exchange</text><text x="362" y="118" fill="var(--mut)">(anatomic dead space)</text>
+<text x="362" y="250" font-weight="500">Respiratory zone</text><text x="362" y="270" fill="var(--mut)">respiratory bronchioles,</text><text x="362" y="288" fill="var(--mut)">alveolar ducts, alveoli</text><text x="214" y="40">trachea</text></g></svg>`;
 const volumes=`<svg viewBox="0 0 520 320" role="img" aria-label="Lung volumes and capacities stacked in one column">
-${[['IRV','~3.0 L',20,150],['TV','~0.5 L',170,25],['ERV','~1.2 L',195,60],['RV','~1.2 L',255,60]].map(([t,v,y,h],i)=>`<rect x="150" y="${y}" width="120" height="${h}" fill="${i===3?'var(--mut)':'var(--blue)'}" opacity="${[0.35,0.9,0.6,0.5][i]}" stroke="var(--bg)" stroke-width="2"/><text x="140" y="${y+h/2+5}" text-anchor="end" font-weight="700" fill="var(--ink)">${t}</text><text x="210" y="${y+h/2+5}" text-anchor="middle" font-size="12" fill="${i===1?'#fff':'var(--ink)'}">${v}</text>`).join('')}
+${[['IRV','~3.0 L',20,150],['TV','~0.5 L',170,25],['ERV','~1.2 L',195,60],['RV','~1.2 L',255,60]].map(([t,v,y,h],i)=>`<rect x="150" y="${y}" width="120" height="${h}" fill="${i===3?'var(--mut)':'var(--blue)'}" opacity="${[0.35,0.9,0.6,0.5][i]}" stroke="var(--bg)" stroke-width="2"/><text x="140" y="${y+h/2+5}" text-anchor="end" font-weight="500" fill="var(--ink)">${t}</text><text x="210" y="${y+h/2+5}" text-anchor="middle" font-size="12" fill="${i===1?'#fff':'var(--ink)'}">${v}</text>`).join('')}
 <g stroke="var(--red)" stroke-width="2" fill="none"><path d="M290 195V315M290 195h-6M290 315h-6"/><path d="M330 20V255M330 20h-6M330 255h-6"/><path d="M370 20V315M370 20h-6M370 315h-6"/></g>
-<g font-size="13" fill="var(--ink)"><text x="296" y="268">FRC</text><text x="336" y="140">VC</text><text x="376" y="168" font-weight="700">TLC ~6 L</text><text x="296" y="290" font-size="11" fill="var(--mut)">=ERV+RV</text></g>
+<g font-size="13" fill="var(--ink)"><text x="296" y="268">FRC</text><text x="336" y="140">VC</text><text x="376" y="168" font-weight="500">TLC ~6 L</text><text x="296" y="290" font-size="11" fill="var(--mut)">=ERV+RV</text></g>
 <text x="20" y="310" font-size="11" fill="var(--mut)">RV can't be measured by spirometry</text></svg>`;
 const hill=p50=>{let d='';for(let p=0;p<=100;p+=2){const s=p**2.7/(p**2.7+p50**2.7);d+=(p?'L':'M')+(60+p*4.3).toFixed(1)+' '+(270-s*230).toFixed(1)}return d};
 const o2=`<svg viewBox="0 0 520 320" role="img" aria-label="Oxygen–haemoglobin dissociation curve with a right shift">
@@ -367,7 +373,7 @@ const o2=`<svg viewBox="0 0 520 320" role="img" aria-label="Oxygen–haemoglobin
 <path d="${hill(27)}" fill="none" stroke="var(--red)" stroke-width="3.5"/><path d="${hill(35)}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="7 5"/>
 <path d="M176 270V155" stroke="var(--mut)" stroke-dasharray="3 3"/>
 <g font-size="12" fill="var(--mut)"><text x="52" y="274" text-anchor="end">0</text><text x="52" y="160" text-anchor="end">50%</text><text x="52" y="44" text-anchor="end">100%</text><text x="60" y="292">0</text><text x="275" y="292" text-anchor="middle">50</text><text x="490" y="292" text-anchor="end">100 mmHg PO₂</text><text x="160" y="290">P50 ≈ 27</text></g>
-<g font-size="13" font-weight="700"><text x="330" y="66" fill="var(--red)">normal</text><text x="330" y="118" fill="var(--blue)">right shift: O₂ unloads more easily</text></g></svg>`;
+<g font-size="13" font-weight="500"><text x="330" y="66" fill="var(--red)">normal</text><text x="330" y="118" fill="var(--blue)">right shift: O₂ unloads more easily</text></g></svg>`;
 
 L.push(
 {u:'cv',t:'Arrhythmia basics',m:10,fig:strips,body:`
@@ -474,7 +480,7 @@ const caseView=()=>{const c=CASES[cs.i],u=UN[c.u]||{name:'',c:'var(--red)'};cons
 const hist=cs.log.map((h,k)=>{const st=c.steps[k];return `<div class="stp"><p class="lbl">Step ${k+1} of ${c.steps.length}</p><h3>${st.q}</h3><p class="opt ${h.p===st.a?'right':'wrong'}" style="pointer-events:none">${st.o[h.p]}</p>${h.p!==st.a?`<p class="opt right" style="pointer-events:none">${st.o[st.a]}</p>`:''}<div class="note"><b>${h.p===st.a?'Correct.':'Not quite.'}</b> ${st.e}</div></div>`}).join('');
 let cur='';if(!fin){const st=c.steps[cs.step];cur=`<div class="stp" id="cur"><p class="lbl">Step ${cs.step+1} of ${c.steps.length}</p><h3>${st.q}</h3>${st.o.map((t,k)=>`<button class="opt ${cs.picked===null?'':k===st.a?'right':k===cs.picked?'wrong':''}" data-copt="${k}" ${cs.picked!==null?'disabled':''}>${t}</button>`).join('')}${cs.picked!==null?`<div class="note" style="margin-top:10px"><b>${cs.picked===st.a?'Correct.':'Not quite.'}</b> ${st.e}</div><div class="row"><button class="pri" data-cnext>${cs.step+1<c.steps.length?'Next step →':'See the diagnosis →'}</button></div>`:''}</div>`}
 const li=L.findIndex(l=>l.t===c.lesson),ni=CASES.findIndex((x,k)=>k!==cs.i&&!S.cases[x.id]);
-const end=fin?`<div class="dx" id="cur"><p class="lbl" style="color:var(--ok);font-weight:700;margin:0">Diagnosis · you got ${cs.right} of ${c.steps.length}</p><h2 style="margin:6px 0 10px">${c.dx}</h2><ul>${c.teach.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="row">${ni>=0?`<a class="pri" href="#case-${ni}" data-btn>Next case →</a>`:''}${li>=0?`<a href="#lesson-${li}" data-btn>Review the lesson</a>`:''}<a href="#cases" data-btn>All cases</a></div>`:'';
+const end=fin?`<div class="dx" id="cur"><p class="lbl" style="color:var(--ok);font-weight:500;margin:0">Diagnosis · you got ${cs.right} of ${c.steps.length}</p><h2 style="margin:6px 0 10px">${c.dx}</h2><ul>${c.teach.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="row">${ni>=0?`<a class="pri" href="#case-${ni}" data-btn>Next case →</a>`:''}${li>=0?`<a href="#lesson-${li}" data-btn>Review the lesson</a>`:''}<a href="#cases" data-btn>All cases</a></div>`:'';
 return `<section class="band"><div class="reader" style="--uc:${u.c}"><p class="small mut">Clinical case · ${u.name}</p><h1>${c.t}</h1><div class="pt"><h3>${c.who}</h3>${c.stem}${c.v?`<div class="vit">${c.v.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>${hist}${cur}${end}<p class="small mut" style="margin-top:24px">Fictional teaching case. Not medical advice.</p></div></section>`};
 /* ---------- views ---------- */
 const gal=im=>!im||!im.length?'':`<figure class="gal ${im.length===1?'one':''}">${im.map(([s,c])=>`<button class="ph" data-zoom="${s}" data-cap="${c}"><img src="img/${s}.webp" alt="${c}" loading="lazy" decoding="async" width="${(window.IMGDIM&&IMGDIM[s]||[900,900])[0]}" height="${(window.IMGDIM&&IMGDIM[s]||[900,900])[1]}"><span>${c}</span></button>`).join('')}<figcaption>Illustrations: <a href="https://smart.servier.com/" target="_blank" rel="noopener">Servier Medical Art</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (cropped). Tap to enlarge.</figcaption></figure>`;

@@ -2,7 +2,7 @@
 const seg=(d,c,w)=>`<path d="${d}" fill="none" stroke="#3b2a12" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const nephron=`<svg viewBox="-90 0 760 450" role="img" aria-label="Nephron with each segment labelled with what it reabsorbs and which diuretic acts there">
 <rect x="-90" y="0" width="760" height="210" fill="color-mix(in srgb,#a16207 8%,transparent)"/><rect x="-90" y="210" width="760" height="240" fill="color-mix(in srgb,#a16207 18%,transparent)"/>
-<text x="660" y="22" text-anchor="end" font-size="12" font-weight="700" fill="var(--mut)">CORTEX</text><text x="660" y="232" text-anchor="end" font-size="12" font-weight="700" fill="var(--mut)">MEDULLA</text>
+<text x="660" y="22" text-anchor="end" font-size="12" font-weight="500" fill="var(--mut)">CORTEX</text><text x="660" y="232" text-anchor="end" font-size="12" font-weight="500" fill="var(--mut)">MEDULLA</text>
 ${seg('M10 92H48','#c2392f',9)}${seg('M48 128H10','#8f2a22',7)}
 <circle cx="80" cy="110" r="44" fill="color-mix(in srgb,#f4d9a8 70%,transparent)" stroke="#a16207" stroke-width="4"/>
 <path d="M52 100c10-26 30-26 34-6s20 14 22-4c4-20 22-6 12 10s-22 22-36 18-30 14-30-2 4-8-2-16" fill="none" stroke="#c2392f" stroke-width="5" stroke-linecap="round"/>
@@ -16,7 +16,7 @@ ${lab(-82,400,'Thin descending limb · water out',292,330)}
 ${lab(662,40,'DCT · NaCl via NCC',384,140,'end')}<text x="662" y="58" font-size="12" fill="var(--mut)" text-anchor="end">thiazides act here</text>
 ${lab(662,280,'Thick ascending limb',332,290,'end')}<text x="662" y="298" font-size="12" fill="var(--mut)" text-anchor="end">NKCC2 · no water · loops</text>
 ${lab(662,170,'Collecting duct',438,200,'end')}<text x="662" y="188" font-size="12" fill="var(--mut)" text-anchor="end">ADH: water · aldosterone: Na⁺</text></g></svg>`;
-const box=(x,y,w,t,s,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${s?52:40}" rx="10" fill="${c||'var(--card)'}" stroke="#a16207" stroke-width="2"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">${t}</text>${s?`<text x="${x+w/2}" y="${y+43}" text-anchor="middle" font-size="11.5" fill="var(--mut)">${s}</text>`:''}`;
+const box=(x,y,w,t,s,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${s?52:40}" rx="10" fill="${c||'var(--card)'}" stroke="#a16207" stroke-width="2"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" font-weight="500" font-size="14" fill="var(--ink)">${t}</text>${s?`<text x="${x+w/2}" y="${y+43}" text-anchor="middle" font-size="11.5" fill="var(--mut)">${s}</text>`:''}`;
 const raas=`<svg viewBox="0 0 620 470" role="img" aria-label="Renin–angiotensin–aldosterone system flow">
 <defs><marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a16207"/></marker></defs>
 ${box(10,10,280,'Trigger','↓ renal perfusion · ↓ NaCl at macula densa · β1')}
@@ -26,7 +26,7 @@ ${box(10,262,280,'Angiotensin I → Angiotensin II','ACE, mostly in lung capilla
 <g stroke="#a16207" stroke-width="2.5" fill="none" marker-end="url(#ra)"><path d="M150 62V90"/><path d="M150 134V174"/><path d="M150 230V258"/><path d="M290 286H330"/></g>
 <g>${[['Arteriole constriction','↑ resistance → ↑ BP'],['Adrenal: aldosterone','Na⁺ kept, K⁺ & H⁺ lost'],['Pituitary: ADH + thirst','more water kept'],['Efferent arteriole squeeze','protects GFR'],['PCT Na⁺ reabsorption','direct effect']].map(([a,b],i)=>box(340,10+i*76,270,a,b,'color-mix(in srgb,#a16207 10%,var(--card))')).join('')}</g>
 <g stroke="#a16207" stroke-width="2" fill="none">${[36,112,188,264,340].map(y=>`<path d="M330 286C334 286 334 ${y} 338 ${y}"/>`).join('')}</g>
-<rect x="10" y="400" width="600" height="56" rx="12" fill="#a16207"/><text x="310" y="425" text-anchor="middle" fill="#fff" font-weight="700">↑ blood volume + ↑ blood pressure</text><text x="310" y="444" text-anchor="middle" fill="#fff" font-size="12">which switches renin back off (negative feedback)</text>
+<rect x="10" y="400" width="600" height="56" rx="12" fill="#a16207"/><text x="310" y="425" text-anchor="middle" fill="#fff" font-weight="500">↑ blood volume + ↑ blood pressure</text><text x="310" y="444" text-anchor="middle" fill="#fff" font-size="12">which switches renin back off (negative feedback)</text>
 <path d="M150 314V396" stroke="#a16207" stroke-width="2.5" marker-end="url(#ra)"/></svg>`;
 
 OM.add({id:'ren',name:'Renal',n:4,c:'light-dark(#a16207,#facc15)',

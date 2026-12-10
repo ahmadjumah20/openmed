@@ -1,16 +1,16 @@
 (()=>{const {lab}=OM;
 const sarc=(y,z1,z2,title)=>{const mid=300,thick=[mid-140,mid+140];const thin=[[z1,z1+200],[z2-200,z2]];
-return `<text x="20" y="${y-50}" font-weight="700" fill="var(--ink)">${title}</text>
+return `<text x="20" y="${y-50}" font-weight="500" fill="var(--ink)">${title}</text>
 <g stroke="#57534e" stroke-width="5"><path d="M${z1} ${y-40}V${y+40}M${z2} ${y-40}V${y+40}"/></g><path d="M${mid} ${y-36}V${y+36}" stroke="#a8a29e" stroke-width="3" stroke-dasharray="4 3"/>
 <g stroke="#e0473e" stroke-width="4">${[-24,-8,8,24].map(d=>`<path d="M${thin[0][0]} ${y+d}H${thin[0][1]}M${thin[1][0]} ${y+d}H${thin[1][1]}"/>`).join('')}</g>
 <g stroke="#4338ca" stroke-width="9" stroke-linecap="round">${[-16,16].map(d=>`<path d="M${thick[0]} ${y+d}H${thick[1]}"/>`).join('')}</g>
 <g stroke="#4338ca" stroke-width="2.5">${[-16,16].map(d=>Array.from({length:10},(_,k)=>{const x=thick[0]+10+k*13;const x2=thick[1]-10-k*13;return `<path d="M${x} ${y+d}l-6 ${d<0?-7:7}M${x2} ${y+d}l6 ${d<0?-7:7}"/>`}).join('')).join('')}</g>`};
 const sarcomere=`<svg viewBox="0 0 600 380" role="img" aria-label="Sarcomere relaxed and contracted: thin actin filaments slide over thick myosin filaments">
 ${sarc(110,40,560,'Relaxed')}${sarc(290,110,490,'Contracted')}
-<g font-size="12.5" fill="var(--ink)"><text x="40" y="170" text-anchor="middle" font-weight="700">Z line</text><text x="300" y="170" text-anchor="middle" font-weight="700">M line</text>
-<path d="M160 56H440" stroke="#4338ca" stroke-width="1.5"/><text x="300" y="50" text-anchor="middle" fill="#4338ca" font-weight="700">A band = myosin length (never changes)</text>
-<path d="M44 186H156" stroke="#e0473e" stroke-width="1.5"/><text x="100" y="202" text-anchor="middle" fill="#e0473e" font-weight="700">I band</text>
-<path d="M240 186H360" stroke="var(--mut)" stroke-width="1.5"/><text x="300" y="202" text-anchor="middle" fill="var(--mut)" font-weight="700">H zone</text></g>
+<g font-size="12.5" fill="var(--ink)"><text x="40" y="170" text-anchor="middle" font-weight="500">Z line</text><text x="300" y="170" text-anchor="middle" font-weight="500">M line</text>
+<path d="M160 56H440" stroke="#4338ca" stroke-width="1.5"/><text x="300" y="50" text-anchor="middle" fill="#4338ca" font-weight="500">A band = myosin length (never changes)</text>
+<path d="M44 186H156" stroke="#e0473e" stroke-width="1.5"/><text x="100" y="202" text-anchor="middle" fill="#e0473e" font-weight="500">I band</text>
+<path d="M240 186H360" stroke="var(--mut)" stroke-width="1.5"/><text x="300" y="202" text-anchor="middle" fill="var(--mut)" font-weight="500">H zone</text></g>
 <text x="300" y="360" text-anchor="middle" font-size="12.5" fill="var(--mut)">Contraction: Z lines move closer · I band and H zone shrink · A band stays the same</text>
 <g font-size="12.5"><circle cx="420" cy="18" r="6" fill="#e0473e"/><text x="432" y="22" fill="var(--ink)">actin (thin)</text><circle cx="520" cy="18" r="6" fill="#4338ca"/><text x="532" y="22" fill="var(--ink)">myosin</text></g></svg>`;
 
