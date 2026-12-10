@@ -536,7 +536,7 @@ const cs=F.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q)).map(f=>`<div cla
 r.innerHTML=(les?`<h3 style="margin-top:18px">Lessons</h3>${les}`:'')+(cs?`<h3 style="margin-top:18px">Flashcards</h3>${cs}`:'')||'<p class="mut">No matches.</p>'}
 
 function render(){const h=(location.hash||'#home').slice(1);const m=h.match(/^(.*?)(?:-(\d+))?$/);const v=m[1],n=m[2]===undefined?undefined:+m[2];
-const nv=v==='lesson'?'home':['case','cases','sim','ecg','osce','vp','clinic'].includes(v)?'clinic':v==='leaders'?'progress':v;document.querySelectorAll('.nl a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));closeMenu();paintStk();
+const nv=v==='lesson'?'home':['case','cases','sim','ecg','osce','vp','clinic'].includes(v)?'clinic':v;document.querySelectorAll('.nl a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));closeMenu();paintStk();
 app.innerHTML=v==='lesson'?V.lesson(n):v==='practice'?V.practice(n):v==='case'?V.case(n):v==='sim'&&V.sim?V.sim(n):(V[v]||V.home)(n);window.scrollTo(0,0);
 const sq=document.getElementById('sq');if(sq){sq.addEventListener('input',()=>doSearch(sq.value));if(matchMedia('(pointer:fine)').matches)sq.focus()}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)app.querySelectorAll('animateMotion').forEach(a=>a.remove());}

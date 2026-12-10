@@ -1,4 +1,4 @@
-/* OpenMed: the Clinic hub, the personal study plan (strengths by unit) and the weekly leaderboard. */
+/* OpenMed: the Clinic hub, and the personal study plan (strengths by unit). */
 (()=>{
 const OMX=window.OM;if(!OMX||!OMX.V)return;
 const st=document.createElement('style');st.textContent=`
@@ -13,11 +13,7 @@ const st=document.createElement('style');st.textContent=`
 .str{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.str td,.str th{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.str th{font-weight:500;color:var(--mut);font-size:13px}
 .str .b{height:6px;border-radius:6px;background:var(--line);overflow:hidden;min-width:60px}.str .b i{display:block;height:100%;background:var(--ink)}
 .tagS,.tagO,.tagW,.tagN{font-size:12px;font-weight:500;padding:2px 9px;border-radius:99px;white-space:nowrap}.tagS{background:color-mix(in oklab,var(--ok) 15%,var(--bg));color:var(--ok)}.tagO{background:color-mix(in oklab,#b7791f 15%,var(--bg));color:#8a5a12}.tagW{background:color-mix(in oklab,var(--red) 13%,var(--bg));color:var(--red)}.tagN{background:var(--tonal);color:var(--mut)}
-.lb{display:grid;gap:6px;margin-top:14px;padding:0;list-style:none}
-.lb li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
-.lb li.me{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
-.lb .rk{font:500 14px var(--fm,monospace);width:28px;color:var(--mut)}.lb img,.lb .ini{width:32px;height:32px;border-radius:50%;flex:none;object-fit:cover;background:var(--tonal);display:grid;place-items:center;font-weight:500}
-.lb .pt{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:500}
+
 .hub .cc b{font-size:18px}`;
 document.head.appendChild(st);
 
@@ -54,7 +50,7 @@ OMX.V.home=function(){const h=oldHome.apply(this,arguments);return h.replace('<h
 const oldProg=OMX.V.progress;
 OMX.V.progress=function(){let h=oldProg.apply(this,arguments);
   h=h.replace('<h1>Your progress</h1>','<h1>Your progress</h1>'+planHTML(4,'Your study plan'));
-  const S=OMX.get(),extra=strHTML()+`<h2 style="margin-top:30px">This week</h2><p>${OMX.weekPts()} points since Monday. <a href="#leaders">See the leaderboard</a></p>`;
+  const S=OMX.get(),extra=strHTML()+`<h2 style="margin-top:30px">This week</h2><p>${OMX.weekPts()} points since Monday.</p>`;
   const i=h.indexOf('<div class="stats">');const j=i<0?-1:h.indexOf('</div></div>',i);
   return j<0?h+extra:h.slice(0,j+12)+extra+h.slice(j+12)};
 
@@ -67,25 +63,6 @@ OMX.V.clinic=function(){const S=OMX.get();const nCases=(OMX.CASES||[]).length,so
   ${card('#ecg','ECG drill',`${OMX.ecgCount||15} rhythms`,'Ten strips a round. Name the rhythm, see the key features.',(S.ecg||{}).best!==undefined?`Best ${S.ecg.best}/10`:'')}
   ${card('#osce','OSCE stations',`${OMX.osceCount||5} stations`,'Histories, examinations and breaking bad news, with an 8-minute timer and mark sheet.',Object.keys(S.osce||{}).length?`${Object.keys(S.osce).length} practised`:'')}
   ${card('#cases','Clinical cases',`${nCases} cases`,'Step-by-step patient stories across every unit.',solved?`${solved} of ${nCases} solved`:'')}
-  ${card('#leaders','Leaderboard','This week','See how your points compare with other students.','')}
   </div></div></section>`};
 
-/* ---------- leaderboard ---------- */
-const app=document.getElementById('app');
-const lbBody=async()=>{const el=document.getElementById('lbbox');if(!el)return;const S=OMX.get(),lb=OMX.lb;
-  if(!lb){el.innerHTML='<p class="mut">The leaderboard needs a connection. Try again when you are online.</p>';return}
-  if(!lb.signedIn()){el.innerHTML='<p>Sign in to join the board. Your progress keeps syncing as normal.</p><div class="row"><button class="pri" data-lbsign>Sign in</button></div>';return}
-  if(!S.lb){el.innerHTML='<p>Joining shows your name, photo and weekly points to other signed-in students. You can leave at any time.</p><div class="row"><button class="pri" data-lbjoin>Join this week\'s board</button></div><div id="lblist"></div>'}
-  else el.innerHTML='<div class="row" style="margin-top:0"><button data-lbleave>Leave the board</button></div><div id="lblist"></div>';
-  const box=document.getElementById('lblist');box.innerHTML='<p class="mut small">Loading…</p>';
-  try{const rows=await lb.top();const me=lb.uid();
-    box.innerHTML=rows&&rows.length?`<ol class="lb">${rows.map((r,k)=>`<li class="${r.id===me?'me':''}"><span class="rk">${k+1}</span>${r.photo?`<img src="${OMX.esc(r.photo)}" alt="" width="32" height="32" referrerpolicy="no-referrer" loading="lazy">`:`<span class="ini">${OMX.esc((r.name||'?')[0].toUpperCase())}</span>`}<span>${OMX.esc(r.name||'Student')}</span><span class="pt">${r.pts}</span></li>`).join('')}</ol>`:'<p class="mut">Nobody on the board yet this week. Be the first.</p>'}
-  catch(e){box.innerHTML='<p class="mut">The board could not load. If you run this site, check the leaderboard rules in Firebase.</p>'}};
-OMX.V.leaders=function(){setTimeout(lbBody,0);
-  return `<section class="band"><div class="q"><h1>Leaderboard</h1><p class="mut">Points this week, Monday to Sunday: lesson or case +5, question or card +1. It resets every Monday. You have ${OMX.weekPts()} so far.</p><div id="lbbox"></div></div></section>`};
-app.addEventListener('click',async e=>{const b=e.target.closest('[data-lbsign],[data-lbjoin],[data-lbleave]');if(!b)return;const S=OMX.get();
-  if('lbsign' in b.dataset){OMX.lb&&OMX.lb.signIn();return}
-  if('lbjoin' in b.dataset){S.lb=true;OMX.save();OMX.lb.push();setTimeout(lbBody,1900);lbBody();return}
-  if('lbleave' in b.dataset){S.lb=false;OMX.save();await OMX.lb.leave();lbBody()}
-});
 })();

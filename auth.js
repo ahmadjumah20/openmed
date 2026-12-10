@@ -61,15 +61,10 @@ const d=document.createElement('div');d.className='menu';d.innerHTML=`<b></b><sm
 d.querySelector('button').onclick=async()=>{d.remove();await auth.signOut();OM.set({})};document.body.appendChild(d)};}
 document.addEventListener('click',e=>{const mn=document.querySelector('.menu');if(mn&&!mn.contains(e.target))mn.remove()});
 
-const merge=(a,b)=>{if(!b)return a;const o={v:2,done:Object.assign({},b.done,a.done),quiz:Object.assign({},b.quiz,a.quiz),cards:Object.assign({},b.cards),cases:Object.assign({},b.cases,a.cases),sims:Object.assign({},b.sims,a.sims),ecg:Object.assign({},b.ecg,a.ecg),osce:Object.assign({},b.osce,a.osce),vp:Object.assign({},b.vp,a.vp),lb:a.lb===undefined?b.lb:a.lb,days:Object.assign({},b.days),goal:a.goal||b.goal};for(const k in a.days||{})o.days[k]=Math.max(a.days[k],o.days[k]||0);
+const merge=(a,b)=>{if(!b)return a;const o={v:2,done:Object.assign({},b.done,a.done),quiz:Object.assign({},b.quiz,a.quiz),cards:Object.assign({},b.cards),cases:Object.assign({},b.cases,a.cases),sims:Object.assign({},b.sims,a.sims),ecg:Object.assign({},b.ecg,a.ecg),osce:Object.assign({},b.osce,a.osce),vp:Object.assign({},b.vp,a.vp),days:Object.assign({},b.days),goal:a.goal||b.goal};for(const k in a.days||{})o.days[k]=Math.max(a.days[k],o.days[k]||0);
 for(const k in a.cards||{}){const x=a.cards[k],y=o.cards[k];if(!y||x.box>y.box||(x.box===y.box&&x.due>y.due))o.cards[k]=x}return o};
-const lbDoc=()=>db.collection('leaderboard').doc(String(OM.weekKey())).collection('users').doc(user.uid);
-const push=()=>{if(!user||!ready)return;clearTimeout(timer);timer=setTimeout(()=>{const S=OM.get();db.collection('users').doc(user.uid).set({name:nm(user),progress:S,updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});
-if(S.lb)lbDoc().set({name:nm(user).slice(0,60),photo:(user.photoURL||'').slice(0,500),pts:Math.min(2000,Math.round(OM.weekPts()))}).catch(()=>{})},1500)};
-OM.lb={signedIn:()=>!!user,uid:()=>user&&user.uid,signIn:()=>open('in'),
- top:async()=>{if(!db||!user)return null;const q=await db.collection('leaderboard').doc(String(OM.weekKey())).collection('users').orderBy('pts','desc').limit(25).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))},
- leave:async()=>{if(db&&user)await lbDoc().delete().catch(()=>{})},
- push:()=>push()};
+const push=()=>{if(!user||!ready)return;clearTimeout(timer);timer=setTimeout(()=>{db.collection('users').doc(user.uid).set({name:nm(user),progress:OM.get(),updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});},1500)};
+
 
 paint(null);
 (async()=>{try{await load(base+'firebase-app-compat.js');await load(base+'firebase-auth-compat.js');await load(base+'firebase-firestore-compat.js')}catch(e){box.innerHTML='';return}
