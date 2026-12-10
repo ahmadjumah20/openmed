@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenMed: free medical school course for students anywhere</title>
+<meta name="description" content="Twelve units of medicine with diagrams, exam-style questions, spaced-repetition flashcards and patient cases. Free, no account needed to start.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenMed: free medical school course for students anywhere">
+<meta property="og:description" content="64 lessons, 219 questions, 395 flashcards and 12 patient cases, free.">
+<meta property="og:image" content="https://openmed-psi.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f7f6f4">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); }
+</style>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f6f4; --p-surface: #ebeae8; --p-ink: #1c1d1f; --p-muted: #666767;
+  --p-accent: #b3261e; --p-accent-ink: #f7f6f4; --p-action: #b3261e; --p-action-ink: #f7f6f4;
+  --p-inv-bg: #1c1d1f; --p-inv-surface: #29292b; --p-inv-ink: #f7f6f4; --p-inv-muted: #9c9b9b;
+  --p-inv-accent: #f7f6f4; --p-inv-accent-ink: #1c1d1f; --p-inv-action: #f7f6f4; --p-inv-action-ink: #1c1d1f;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<style>
+  /* the app frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* a practice question, drawn in the kit's UI tokens */
+  .om-q { padding: 28px 32px 40px; font-size: 14px; color: var(--u-ink); }
+  .om-q__top { display: flex; align-items: center; gap: 10px; color: var(--u-muted); font-size: 12.5px; }
+  .om-q__top b { font-weight: 500; color: var(--u-ink); }
+  .om-q__bar { flex: 1; height: 4px; border-radius: 4px; background: var(--u-fill); overflow: hidden; }
+  .om-q__bar i { display: block; height: 100%; width: 42%; background: var(--u-accent); border-radius: inherit; }
+  .om-q__stem { margin-top: 20px; font-size: 17px; line-height: 1.45; font-weight: 500; max-width: 44ch; }
+  .om-q__opts { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
+  .om-q__opt { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid var(--u-border); border-radius: 10px; background: var(--u-bg); line-height: 1.35; }
+  .om-q__opt span { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; background: var(--u-fill); color: var(--u-muted); font-family: var(--font-mono); }
+  .om-q__opt.is-right { border-color: color-mix(in oklab, #1f7a4d 55%, transparent); background: color-mix(in oklab, #1f7a4d 8%, var(--u-bg)); }
+  .om-q__opt.is-right span { background: #1f7a4d; color: #fff; }
+  .om-q__opt.is-wrong { border-color: color-mix(in oklab, var(--u-accent) 45%, transparent); color: var(--u-muted); }
+  .om-q__opt.is-wrong span { background: var(--u-accent); color: #fff; }
+  .om-q__why { margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: var(--u-fill); line-height: 1.5; color: var(--u-ink); max-width: 52ch; }
+  .om-q__why b { font-weight: 500; }
+
+  .om-q__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; max-width: 52ch; }
+  .om-q__score { color: var(--u-muted); font-size: 13px; }
+  .om-q__next { background: var(--u-accent); color: var(--u-accent-ink); border-color: transparent; }
+  .om-q__keys { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--u-line); max-width: 52ch; }
+  .om-q__kh { font-size: 12.5px; color: var(--u-muted); }
+  .om-q__keys ul { margin: 10px 0 0; padding-left: 18px; line-height: 1.7; }
+  /* the hero's lesson window */
+  .om-lesson { position: absolute; inset: 0; border: 1px solid var(--u-border); border-radius: inherit; overflow: hidden; display: flex; flex-direction: column; background: var(--u-bg); color: var(--u-ink); }
+  .om-lesson__bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--u-line); font-size: 12.5px; color: var(--u-muted); flex: none; }
+  .om-lesson__bar b { color: var(--u-ink); font-weight: 500; }
+  .om-lesson__body { padding: 28px 32px 0; overflow: hidden; flex: 1; }
+  .om-lesson__k { font-size: 12.5px; color: var(--u-muted); }
+  .om-lesson__t { font-size: 26px; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; margin-top: 6px; }
+  .om-lesson__fig { margin-top: 20px; border-radius: 12px; background: #fff; border: 1px solid var(--u-line); display: grid; place-items: center; padding: 12px; }
+  .om-lesson__fig img { width: 100%; max-width: 420px; height: auto; display: block; }
+  .om-lesson__p { margin-top: 18px; font-size: 14.5px; line-height: 1.6; max-width: 54ch; }
+  .om-lesson__p b { font-weight: 500; }
+  @media (max-width: 639px) { .om-lesson__body { padding: 16px 18px 0; } .om-lesson__t { font-size: 20px; } .om-lesson__fig { margin-top: 12px; padding: 6px; } .om-lesson__fig img { max-width: 230px; } .om-lesson__p, .hero__media .ly-float { display: none; } }
+
+  /* the flashcard fragment */
+  .om-card { width: 100%; max-width: 400px; padding: 20px; font-size: 14px; color: var(--u-ink); }
+  .om-card__face { border: 1px solid var(--u-border); border-radius: 12px; background: var(--u-bg); padding: 20px; box-shadow: var(--u-shadow-sm); }
+  .om-card__k { font-size: 12px; color: var(--u-muted); display: flex; justify-content: space-between; }
+  .om-card__q { margin-top: 12px; font-size: 16px; line-height: 1.4; font-weight: 500; }
+  .om-card__a { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--u-border); color: var(--u-ink); line-height: 1.5; }
+  .om-card__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .om-card__grade span { text-align: center; padding: 9px 0; border-radius: 9px; background: var(--u-fill); border: 1px solid var(--u-line); font-size: 13px; }
+  .om-card__grade span small { display: block; color: var(--u-muted); font-size: 11.5px; margin-top: 2px; }
+  .om-card__grade .is-on { border-color: var(--u-accent); color: var(--u-accent-text); background: var(--u-tint); }
+
+  /* the phone in the split */
+  .om-phone { position: absolute; left: 50%; top: 48px; translate: -50% 0; width: 320px; height: 640px; border-radius: 44px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow); padding: 18px 18px 0; color: var(--u-ink); font-size: 13.5px; overflow: hidden; }
+  .om-phone__notch { width: 90px; height: 24px; border-radius: 14px; background: #111; margin: 0 auto 18px; }
+  .om-phone__hd { display: flex; align-items: center; justify-content: space-between; font-weight: 500; font-size: 15px; }
+  .om-phone__chip { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 99px; background: var(--u-tint); color: var(--u-accent-text); }
+  .om-phone__goal { margin-top: 18px; padding: 16px; border-radius: 16px; background: var(--u-fill); display: flex; gap: 16px; align-items: center; }
+  .om-phone__ring { width: 64px; height: 64px; flex: none; }
+  .om-phone__ring circle { fill: none; stroke-width: 7; }
+  .om-phone__big { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  .om-phone__sub { color: var(--u-muted); font-size: 12.5px; margin-top: 2px; }
+  .om-phone__week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; text-align: center; font-size: 11px; color: var(--u-muted); }
+  .om-phone__week i { display: block; height: 28px; border-radius: 8px; background: var(--u-fill); margin-bottom: 4px; }
+  .om-phone__week i.on { background: var(--u-accent); }
+  .om-phone__list { margin-top: 18px; display: grid; gap: 8px; }
+  .om-phone__row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--u-line); }
+  .om-phone__row small { color: var(--u-muted); font-size: 12px; display: block; margin-top: 2px; }
+  .om-phone__row em { font-style: normal; font-size: 12px; color: var(--u-muted); }
+  #practice .panel { --p-h: 336px; }
+  #statement { display: flex; flex-direction: column; }
+  #statement > .wrap { flex: 1 0 auto; display: grid; align-content: center; }
+  .om-units { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line, color-mix(in oklab, var(--ink) 12%, transparent)); border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); border-radius: var(--r-md, 12px); overflow: hidden; }
+  .om-unit { background: var(--bg); padding: 18px 20px 20px; display: grid; gap: 4px; transition: background-color .2s var(--ease); }
+  .om-unit:hover { background: var(--surface); }
+  .om-unit__n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  .om-unit__t { font-weight: 500; margin-top: 18px; }
+  .om-unit__c { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 1023px) { .om-units { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .om-units { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-6); } .om-unit { padding: 12px 14px 14px; } .om-unit__t { margin-top: 6px; font-size: 15px; } }
+  #app .panel { min-height: 736px; position: relative; overflow: hidden; }
+  @media (max-width: 1279px) { #practice .panel { --p-h: 296px; } #app .panel { min-height: 600px; } .om-phone { top: 32px; transform: scale(.86); transform-origin: top center; } }
+  @media (max-width: 639px) { #practice .panel { --p-h: 200px; } #practice .ui-chat__day { display: none; } #app .panel { min-height: 520px; } .om-phone { top: 24px; transform: scale(.78); } }
+</style>
+</head>
+<body>
+<!-- type: software (a free medical school course, site-kind software)
+     deal: hero split, nav nav-centre, close close-type, footer footer-dark, rhythm space, buttons tonal, mark dots, grounds none (flat)
+     palette: the dealt clinic set was three-stones; OpenMed already has its own red (#b3261e), so start.mjs brand built the tokens from it on a warm off-white
+     type: plex (IBM Plex Sans + Mono), self-hosted
+     moments: liquid-type on the statement section (#statement)
+     plan:
+       hero        split: a lesson window (the cardiac cycle) + one float card              1 screen
+       course      app-frame: lesson list (window) beside an open practice question           1 screen
+       practice    features-2x2: flashcard, case chat, checklist, search                      2 screens
+       statement   liquid-type headline, one line                                             1 screen (picture-less, moment)
+       app         split-text-left: the phone with today's goal and streak                    1 screen
+       faq         the calm section                                                           1 screen
+       footer      close-type + footer-dark                                                   1 screen -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>OpenMed</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#course">Course</a></div>
+      <div class="nav__item"><a class="nav__link" href="#practice">Practice</a></div>
+      <div class="nav__item"><a class="nav__link" href="#app">App</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/#home">Start the free course</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>12 units, 64 lessons, all open</p>
+        <h1 id="hero-h">Free medical school course, start to finish</h1>
+        <p class="hero__lead">Lessons with diagrams, 219 exam-style questions, 395 flashcards that come back before you forget, and 12 patient cases. No fee and no ads.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/#home">Start the free course<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#course">See the lessons</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <div class="ui om-lesson" role="img" aria-label="An OpenMed lesson on the cardiac cycle, with its diagram and first paragraph">
+          <div class="om-lesson__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Cardiovascular <i>/</i> <b>Lesson 3</b></span></div>
+          <div class="om-lesson__body">
+            <div class="om-lesson__k">Unit 2 · 12 min read</div>
+            <div class="om-lesson__t">The cardiac cycle</div>
+            <div class="om-lesson__fig"><img src="/img/the-cardiac-cycle.webp" alt="" width="1200" height="800" fetchpriority="high"></div>
+            <p class="om-lesson__p">Each heartbeat has two phases. In <b>systole</b> the ventricles contract and push blood out; in <b>diastole</b> they relax and fill. The valves open and close only because pressure changes.</p>
+          </div>
+        </div>
+        <div class="ly-float ly-float--tr">
+          <div class="ly-float__row"><span class="ly-live">Today</span><span>14 of 20 points</span></div>
+          <div class="ly-float__title">6-day streak</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="course" aria-labelledby="course-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="course-h">Every unit, lesson by lesson</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="muted">Pick a unit, read the lesson with its diagrams, then answer the questions under it. Each answer says why the right option is right.</p>
+          <a class="link" href="/#lesson-0">Read lesson one</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The OpenMed course: the cardiovascular lessons listed beside an open practice question on heart sounds" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Next" data-work="Reading" data-done="Done">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Course <i>/</i> <b>Cardiovascular</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h4.5v9H3zM8.5 3.5H13v9H8.5z"/></svg>Lessons<em>64</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M6.5 6.5a1.6 1.6 0 1 1 2 1.5c-.4.2-.5.5-.5.9M8 11v.1"/></svg>Practice<em>219</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h8v8H3z"/><path d="M5.5 2.5h8v8"/></svg>Cards<em>395</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Cases<em>12</em></span>
+                <span class="ui-win__label">Units</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Foundations</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Respiratory</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Unit</span><span>Lesson</span><span>Status</span><span>Qs</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">L1</span><span class="ui-win__who">Lesson 1</span><span class="ui-win__sub">Heart anatomy and blood flow</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">3</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">L2</span><span class="ui-win__who">Lesson 2</span><span class="ui-win__sub">Conduction system and ECG basics</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">3</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">L3</span><span class="ui-win__who">Lesson 3</span><span class="ui-win__sub">The cardiac cycle</span><span class="ui-win__st is-you" data-st>Practice</span><span class="ui-win__age">3</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">L4</span><span class="ui-win__who">Lesson 4</span><span class="ui-win__sub">Cardiac output and haemodynamics</span><span class="ui-win__st" data-st>Next</span><span class="ui-win__age">3</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">L5</span><span class="ui-win__who">Lesson 5</span><span class="ui-win__sub">Coronary circulation and ischaemia</span><span class="ui-win__st" data-st>Next</span><span class="ui-win__age">3</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">L6</span><span class="ui-win__who">Lesson 6</span><span class="ui-win__sub">Heart failure</span><span class="ui-win__st" data-st>Next</span><span class="ui-win__age">3</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">L7</span><span class="ui-win__who">Lesson 7</span><span class="ui-win__sub">Arrhythmia basics</span><span class="ui-win__st" data-st>Next</span><span class="ui-win__age">2</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">L8</span><span class="ui-win__who">Lesson 8</span><span class="ui-win__sub">Heart murmurs</span><span class="ui-win__st" data-st>Next</span><span class="ui-win__age">2</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">R1</span><span class="ui-win__who">Respiratory</span><span class="ui-win__sub">Airways and the mechanics of breathing</span><span class="ui-win__st" data-st>Next</span><span class="ui-win__age">3</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="ui ui-panel om-q">
+            <div class="om-q__top"><b>The cardiac cycle</b><span>Question 2 of 3</span><span class="om-q__bar"><i></i></span></div>
+            <div class="om-q__stem">The second heart sound, S2, is made by which event?</div>
+            <ul class="om-q__opts">
+              <li class="om-q__opt is-wrong"><span>A</span>Closure of the mitral and tricuspid valves</li>
+              <li class="om-q__opt is-right"><span>B</span>Closure of the aortic and pulmonary valves</li>
+              <li class="om-q__opt"><span>C</span>Opening of the aortic valve</li>
+              <li class="om-q__opt"><span>D</span>Rapid filling of the ventricles</li>
+            </ul>
+            <div class="om-q__why"><b>B is right.</b> S2 marks the end of systole, when the semilunar valves shut. Closure of the AV valves makes S1, at the start of systole.</div>
+            <div class="om-q__foot"><span class="om-q__score">Score so far: 1 of 1</span><span class="ui-btn om-q__next">Next question</span></div>
+            <div class="om-q__keys"><div class="om-q__kh">Key points</div><ul><li>Systole: ventricles contract, AV valves shut (S1)</li><li>Diastole: ventricles relax, semilunar valves shut (S2)</li><li>Valves move only because pressure changes</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="practice" aria-labelledby="practice-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="practice-h">Four ways to practise each lesson. <span class="muted">Cards, cases, progress and search.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Brings cards back before you forget</h3>
+            <p>Every flashcard returns after 1, 3, 7, 16 and then 35 days. Miss one and it comes back sooner.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:16px">
+                <div class="ui om-card">
+                  <div class="om-card__face">
+                    <div class="om-card__k"><span>Renal</span><span>Card 12 of 40</span></div>
+                    <div class="om-card__q">Where do loop diuretics act?</div>
+                    <div class="om-card__a">The thick ascending limb of the loop of Henle, on the Na-K-2Cl co-transporter.</div>
+                  </div>
+                  <div class="om-card__grade"><span>Again<small>today</small></span><span>Hard<small>1 day</small></span><span class="is-on">Got it<small>7 days</small></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6" id="cases">
+            <h3>Walks you through patient cases</h3>
+            <p>Twelve cases, from chest pain to sepsis. Each step asks what you would do next and explains it.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Crushing chest pain</div><span class="ui-chat__online">Step 2 of 5</span><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-chat__day">Mr K, 58, by ambulance</div>
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">ST elevation in II, III and aVF. Which artery?</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col">
+                        <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="ui-chat__answer">Those leads face the inferior wall, so it is <b>usually the right coronary artery</b>.</span>
+                        <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Coronary circulation</span></span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph">Pick an answer</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Tracks every lesson you finish</h3>
+          <p>Ticks off lessons, keeps your question scores and shows a daily goal with a streak.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">Cardiovascular</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 8</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.25"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Heart anatomy and blood flow</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Conduction system and ECG basics</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">The cardiac cycle</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Cardiac output and haemodynamics</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Coronary circulation and ischaemia</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Heart failure</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Arrhythmia basics</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Finds any topic across 64 lessons</h3>
+          <p>Type a word and see every lesson, question and card that mentions it.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-search" data-ui="search">
+                <div class="ui-search__field">
+                  <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                  <span class="ui-search__q"><span data-search-q>nephron</span><i class="ui-search__caret"></i></span>
+                  <kbd class="ui-search__kbd">/</kbd>
+                </div>
+                <div class="ui-search__group">Lessons</div>
+                <ul class="ui-search__list" data-search-list>
+                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Kidney anatomy and the <b>nephron</b></span><span class="ui-search__m">Renal</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Tubular transport and where diuretics act</span><span class="ui-search__m">Renal</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h8v8H3z"/><path d="M5.5 2.5h8v8"/></svg></span><span class="ui-search__t">Which part of the <b>nephron</b> makes renin?</span><span class="ui-search__m">Card</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M6.5 6.5a1.6 1.6 0 1 1 2 1.5c-.4.2-.5.5-.5.9M8 11v.1"/></svg></span><span class="ui-search__t">Where is most sodium reabsorbed in the <b>nephron</b>?</span><span class="ui-search__m">Question</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Glomerular filtration and clearance</span><span class="ui-search__m">Renal</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Acute kidney injury and chronic kidney disease</span><span class="ui-search__m">Renal</span></li>
+                </ul>
+                <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="statement" aria-labelledby="statement-h">
+    <div class="wrap">
+      <div data-moment="liquid-type" class="section-head" style="max-width:none">
+        <h2 class="mo-lt__type t-display" id="statement-h">Medicine, from cells to patients</h2>
+        <p>Foundations first, then each body system, then pharmacology and clinical skills, in the order most courses teach them.</p>
+      </div>
+      <ol class="om-units" aria-label="The 12 units">
+          <li class="om-unit"><span class="om-unit__n">01</span><span class="om-unit__t">Foundations</span><span class="om-unit__c">6 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">02</span><span class="om-unit__t">Cardiovascular</span><span class="om-unit__c">8 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">03</span><span class="om-unit__t">Respiratory</span><span class="om-unit__c">4 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">04</span><span class="om-unit__t">Renal</span><span class="om-unit__c">6 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">05</span><span class="om-unit__t">Gastrointestinal</span><span class="om-unit__c">6 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">06</span><span class="om-unit__t">Endocrine</span><span class="om-unit__c">5 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">07</span><span class="om-unit__t">Neuroscience</span><span class="om-unit__c">5 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">08</span><span class="om-unit__t">Hematology</span><span class="om-unit__c">5 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">09</span><span class="om-unit__t">Musculoskeletal</span><span class="om-unit__c">5 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">10</span><span class="om-unit__t">Reproductive</span><span class="om-unit__c">4 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">11</span><span class="om-unit__t">Pharmacology</span><span class="om-unit__c">5 lessons</span></li>
+          <li class="om-unit"><span class="om-unit__n">12</span><span class="om-unit__t">Clinical skills</span><span class="om-unit__c">5 lessons</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="app-h">Opens like an app on your phone</h2>
+          <p class="muted">Add OpenMed to your home screen and it opens full screen and keeps working offline once loaded. Sign in with Google or email to carry your progress to another device.</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel">
+            <div class="ui om-phone" role="img" aria-label="OpenMed on a phone: today's goal at 14 of 20 points, a six-day streak and the next lessons">
+              <div class="om-phone__notch" aria-hidden="true"></div>
+              <div class="om-phone__hd"><span>Today</span><span class="om-phone__chip">6 days</span></div>
+              <div class="om-phone__goal">
+                <svg class="om-phone__ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="var(--u-fill)" style="stroke:color-mix(in oklab, var(--u-ink) 10%, transparent)"/><circle cx="32" cy="32" r="27" stroke="var(--u-accent)" stroke-dasharray="118.8 169.6" stroke-linecap="round" transform="rotate(-90 32 32)"/></svg>
+                <div><div class="om-phone__big">14 of 20</div><div class="om-phone__sub">points today</div></div>
+              </div>
+              <div class="om-phone__week" aria-hidden="true"><span><i class="on"></i>T</span><span><i class="on"></i>F</span><span><i class="on"></i>S</span><span><i class="on"></i>S</span><span><i class="on"></i>M</span><span><i class="on"></i>T</span><span><i></i>W</span></div>
+              <div class="om-phone__list">
+                <div class="om-phone__row"><div>The cardiac cycle<small>Cardiovascular, lesson 3</small></div><em>+5</em></div>
+                <div class="om-phone__row"><div>Review cards<small>18 due</small></div><em>+18</em></div>
+                <div class="om-phone__row"><div>Crushing chest pain<small>Case</small></div><em>+5</em></div>
+                <div class="om-phone__row"><div>Lung volumes and spirometry<small>Respiratory, lesson 2</small></div><em>+5</em></div>
+                <div class="om-phone__row"><div>Practice: heart failure<small>3 questions</small></div><em>+3</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="muted">What students ask before they start.</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="faq">
+            <div class="faq__item"><h3>Is OpenMed free?</h3><p>Yes. Every lesson, question, flashcard and case is free, with no ads and no paid tier.</p></div>
+            <div class="faq__item"><h3>Do I need an account?</h3><p>No. Progress saves in your browser. Sign in with Google or email to keep it on every device.</p></div>
+            <div class="faq__item"><h3>Does it follow my university's course?</h3><p>It covers the core systems most courses teach, in a similar order. Check your own syllabus for what your exams need.</p></div>
+            <div class="faq__item"><h3>Is this medical advice?</h3><p>No. It is for learning. For a real patient, follow your teachers, local guidelines and a doctor.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Start lesson one in a minute</h2>
+        <p class="t-small muted">No account needed. Sign in later to sync your progress.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/#home">Start the free course<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>OpenMed</a>
+          <p class="footer__lede">A free medical school course with questions, flashcards and patient cases.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Course</h3><ul><li><a href="#course">Units</a></li><li><a href="/#lesson-0">Lesson one</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Practice</h3><ul><li><a href="/#cards">Flashcards</a></li><li><a href="/#cases">Cases</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>You</h3><ul><li><a href="/#progress">Progress</a></li><li><a href="/#search">Search</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#faq">Questions</a></li><li><a href="#app">The app</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 OpenMed</span>
+        <a class="credits" href="https://smart.servier.com/" rel="noopener">Medical pictures via Servier Medical Art, CC BY 4.0</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

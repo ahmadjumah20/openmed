@@ -1,4 +1,4 @@
-const V='om-v3';
+const V='om-v4';
 const CORE=["./", "index.html", "firebase-config.js", "auth.js", "manifest.webmanifest", "icons/icon-192.png", "units/cases.js", "units/clinical.js", "units/dims.js", "units/endo.js", "units/foundations.js", "units/gi.js", "units/heme.js", "units/images.js", "units/msk.js", "units/neuro.js", "units/pharm.js", "units/renal.js", "units/repro.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
