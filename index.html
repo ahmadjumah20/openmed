@@ -160,6 +160,7 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
 .stat{background:var(--card);border-radius:14px;padding:16px}.stat b{display:block;font:500 clamp(28px,4vw,40px) var(--fd)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .les,.opt,.hit,.deck,.cc,.picker>*,.chip,.unit.live,.grade>*{border-color:var(--line)}
+a[data-btn]:is(.cc,.hit,.unit,.picker>*){display:block}a[data-btn]:is(.deck,.les){display:flex}.cc{border-left-color:var(--uc)}.deck.on{border-color:var(--uc)}
 .les,.opt,.hit,.deck,.cc,.picker>*,.unit.live,.ph{transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease)}
 .opt.right{border-color:var(--ok)}.opt.wrong{border-color:var(--red)}.deck.on{border-color:var(--uc)}.unit.live{border-color:var(--uc)}.chip.on{border-color:var(--ink)}
 .les .n,.stat b,.tg b,.ts b{font-variant-numeric:tabular-nums}
@@ -535,8 +536,8 @@ const cs=F.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q)).map(f=>`<div cla
 r.innerHTML=(les?`<h3 style="margin-top:18px">Lessons</h3>${les}`:'')+(cs?`<h3 style="margin-top:18px">Flashcards</h3>${cs}`:'')||'<p class="mut">No matches.</p>'}
 
 function render(){const h=(location.hash||'#home').slice(1);const m=h.match(/^(.*?)(?:-(\d+))?$/);const v=m[1],n=m[2]===undefined?undefined:+m[2];
-const nv=v==='lesson'?'home':v==='case'?'cases':v;document.querySelectorAll('.nl a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));closeMenu();paintStk();
-app.innerHTML=v==='lesson'?V.lesson(n):v==='practice'?V.practice(n):v==='case'?V.case(n):(V[v]||V.home)();window.scrollTo(0,0);
+const nv=v==='lesson'?'home':(v==='case'||v==='sim')?'cases':v;document.querySelectorAll('.nl a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));closeMenu();paintStk();
+app.innerHTML=v==='lesson'?V.lesson(n):v==='practice'?V.practice(n):v==='case'?V.case(n):v==='sim'&&V.sim?V.sim(n):(V[v]||V.home)();window.scrollTo(0,0);
 const sq=document.getElementById('sq');if(sq){sq.addEventListener('input',()=>doSearch(sq.value));if(matchMedia('(pointer:fine)').matches)sq.focus()}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)app.querySelectorAll('animateMotion').forEach(a=>a.remove());}
 const zm=document.getElementById('zoom');zm.addEventListener('click',()=>{zm.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')zm.hidden=true});
@@ -578,7 +579,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-install]'))inst
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const wave=d=>`<svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 const add=U=>{UN[U.id]={name:U.name,n:U.n,c:U.c};ICON[U.id]=U.icon;WAVE[U.id]=wave(U.wave);U.lessons.forEach(l=>{const li=L.length;L.push({u:U.id,t:l.t,m:l.m,fig:l.fig,fig2:l.fig2,img:l.img,body:l.body,key:l.key});(l.q||[]).forEach(q=>Q.push([q[0],q[1],q[2],q[3],U.id]));(l.f||[]).forEach(f=>F.push([f[0],f[1],U.id,li]))});if(!UO.includes(U.id))UO.push(U.id);UO.sort((a,b)=>UN[a].n-UN[b].n)};
-let who=null;window.OM={lab,defs,add,cases(a){CASES.push(...a)},img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){render()},get:()=>S,set(n){S=Object.assign({v:2,done:{},quiz:{},cards:{},days:{},cases:{}},n);store(S);paintStk();if(!document.querySelector('.flash,.opt'))render()},onSave(f){hooks.push(f)},setUser(u){who=u;if((location.hash||'#home')==='#home')render()}};
+let who=null;window.OM={lab,defs,add,V,UN,L,award,toast,render:()=>render(),save:()=>{S.sims=S.sims||{};save(S)},cases(a){CASES.push(...a)},img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){render()},get:()=>S,set(n){S=Object.assign({v:2,done:{},quiz:{},cards:{},days:{},cases:{},sims:{}},n);store(S);paintStk();if(!document.querySelector('.flash,.opt'))render()},onSave(f){hooks.push(f)},setUser(u){who=u;if((location.hash||'#home')==='#home')render()}};
 }
 </script>
 <script src="units/dims.js"></script>
@@ -594,6 +595,7 @@ let who=null;window.OM={lab,defs,add,cases(a){CASES.push(...a)},img(m){L.forEach
 <script src="units/clinical.js"></script>
 <script src="units/cases.js"></script>
 <script src="units/images.js"></script>
+<script src="units/sims.js"></script>
 <script>OM.start()</script>
 <script src="firebase-config.js"></script>
 <script src="auth.js"></script>
