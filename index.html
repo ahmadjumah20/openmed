@@ -78,8 +78,8 @@ nav b i{color:var(--red);font-style:normal}
 </style>
 <a class="skip" href="#app" id="skiplink">Skip to content</a>
 <nav><div class="wrap"><b translate="no"><a href="#home" id="logo" aria-label="OpenMed home"><span class="mk" aria-hidden="true"></span>OpenMed</a></b>
-<div class="nl"><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cases" data-v="cases">Cases</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search">Search</a></div><a href="#home" class="streak" id="stk" aria-label="Daily streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.2-1.2 4.8-2.6 6.6C8 10.4 7 12 7 14.3A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.2c0-2-.9-3.4-1.9-4.6-.3 1.2-1 2.1-2 2.4.5-2.9-.3-6.6-1.1-10.1zm0 20a7.5 7.5 0 0 1-7.5-7.6c0-3.1 1.5-5.2 3-7 1.3-1.6 2.6-3 2-5.4h.1C14 4 18.5 8.6 18.5 14.4A7.4 7.4 0 0 1 12 22z"/></svg><span>0</span></a><span id="acct"></span><button class="burger" id="bgr" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>
-<div id="mnav" hidden><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cases" data-v="cases">Cases</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search">Search</a><hr><button data-install>Install app on your phone</button></div>
+<div class="nl"><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#clinic" data-v="clinic">Clinic</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search">Search</a></div><a href="#home" class="streak" id="stk" aria-label="Daily streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.2-1.2 4.8-2.6 6.6C8 10.4 7 12 7 14.3A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.2c0-2-.9-3.4-1.9-4.6-.3 1.2-1 2.1-2 2.4.5-2.9-.3-6.6-1.1-10.1zm0 20a7.5 7.5 0 0 1-7.5-7.6c0-3.1 1.5-5.2 3-7 1.3-1.6 2.6-3 2-5.4h.1C14 4 18.5 8.6 18.5 14.4A7.4 7.4 0 0 1 12 22z"/></svg><span>0</span></a><span id="acct"></span><button class="burger" id="bgr" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>
+<div id="mnav" hidden><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#clinic" data-v="clinic">Clinic</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search">Search</a><hr><button data-install>Install app on your phone</button></div>
 <div id="toast" hidden role="status"></div>
 <div id="inst" hidden></div>
 
@@ -536,8 +536,8 @@ const cs=F.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q)).map(f=>`<div cla
 r.innerHTML=(les?`<h3 style="margin-top:18px">Lessons</h3>${les}`:'')+(cs?`<h3 style="margin-top:18px">Flashcards</h3>${cs}`:'')||'<p class="mut">No matches.</p>'}
 
 function render(){const h=(location.hash||'#home').slice(1);const m=h.match(/^(.*?)(?:-(\d+))?$/);const v=m[1],n=m[2]===undefined?undefined:+m[2];
-const nv=v==='lesson'?'home':(v==='case'||v==='sim')?'cases':v;document.querySelectorAll('.nl a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));closeMenu();paintStk();
-app.innerHTML=v==='lesson'?V.lesson(n):v==='practice'?V.practice(n):v==='case'?V.case(n):v==='sim'&&V.sim?V.sim(n):(V[v]||V.home)();window.scrollTo(0,0);
+const nv=v==='lesson'?'home':['case','cases','sim','ecg','osce','vp','clinic'].includes(v)?'clinic':v==='leaders'?'progress':v;document.querySelectorAll('.nl a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));closeMenu();paintStk();
+app.innerHTML=v==='lesson'?V.lesson(n):v==='practice'?V.practice(n):v==='case'?V.case(n):v==='sim'&&V.sim?V.sim(n):(V[v]||V.home)(n);window.scrollTo(0,0);
 const sq=document.getElementById('sq');if(sq){sq.addEventListener('input',()=>doSearch(sq.value));if(matchMedia('(pointer:fine)').matches)sq.focus()}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)app.querySelectorAll('animateMotion').forEach(a=>a.remove());}
 const zm=document.getElementById('zoom');zm.addEventListener('click',()=>{zm.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')zm.hidden=true});
@@ -579,7 +579,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-install]'))inst
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const wave=d=>`<svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 const add=U=>{UN[U.id]={name:U.name,n:U.n,c:U.c};ICON[U.id]=U.icon;WAVE[U.id]=wave(U.wave);U.lessons.forEach(l=>{const li=L.length;L.push({u:U.id,t:l.t,m:l.m,fig:l.fig,fig2:l.fig2,img:l.img,body:l.body,key:l.key});(l.q||[]).forEach(q=>Q.push([q[0],q[1],q[2],q[3],U.id]));(l.f||[]).forEach(f=>F.push([f[0],f[1],U.id,li]))});if(!UO.includes(U.id))UO.push(U.id);UO.sort((a,b)=>UN[a].n-UN[b].n)};
-let who=null;window.OM={lab,defs,add,V,UN,L,award,toast,render:()=>render(),save:()=>{S.sims=S.sims||{};save(S)},cases(a){CASES.push(...a)},img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){render()},get:()=>S,set(n){S=Object.assign({v:2,done:{},quiz:{},cards:{},days:{},cases:{},sims:{}},n);store(S);paintStk();if(!document.querySelector('.flash,.opt'))render()},onSave(f){hooks.push(f)},setUser(u){who=u;if((location.hash||'#home')==='#home')render()}};
+let who=null;window.OM={lab,defs,add,V,UN,L,Q,F,UO,CASES,CK,due,dkey,goal,streak,esc,doneN,ofU,next,who:()=>who,award,toast,render:()=>render(),save:()=>save(S),cases(a){CASES.push(...a)},img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){render()},get:()=>S,set(n){S=Object.assign({v:2,done:{},quiz:{},cards:{},days:{},cases:{},sims:{},ecg:{},osce:{},vp:{}},n);store(S);paintStk();if(!document.querySelector('.flash,.opt'))render()},onSave(f){hooks.push(f)},setUser(u){who=u;if((location.hash||'#home')==='#home')render()}};
 }
 </script>
 <script src="units/dims.js"></script>
@@ -596,6 +596,10 @@ let who=null;window.OM={lab,defs,add,V,UN,L,award,toast,render:()=>render(),save
 <script src="units/cases.js"></script>
 <script src="units/images.js"></script>
 <script src="units/sims.js"></script>
+<script src="units/ecg.js"></script>
+<script src="units/osce.js"></script>
+<script src="units/vp.js"></script>
+<script src="units/plan.js"></script>
 <script>OM.start()</script>
 <script src="firebase-config.js"></script>
 <script src="auth.js"></script>
