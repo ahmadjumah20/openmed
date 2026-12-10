@@ -10,16 +10,16 @@ const css=document.createElement('style');css.textContent=`
 .signin{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;min-height:40px;padding:0 14px;white-space:nowrap}
 .av{width:38px;height:38px;min-height:38px;border-radius:50%;padding:0;overflow:hidden;display:grid;place-items:center;font-weight:700;background:var(--red);color:#fff;border:2px solid var(--line)}
 .av img{width:100%;height:100%;object-fit:cover}
-.menu{position:fixed;top:64px;right:max(5vw,16px);z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:240px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.menu{overscroll-behavior:contain;position:fixed;top:64px;right:max(5vw,16px);z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:240px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
 .menu b{display:block}.menu small{display:block;color:var(--mut);margin-bottom:12px;overflow-wrap:anywhere}.menu button{width:100%}
-#authm{position:fixed;inset:0;z-index:40;background:rgba(10,12,15,.6);display:grid;place-items:center;padding:16px}#authm[hidden]{display:none}
+#authm{position:fixed;inset:0;overscroll-behavior:contain;z-index:40;background:rgba(10,12,15,.6);display:grid;place-items:center;padding:16px}#authm[hidden]{display:none}
 .ab{background:var(--bg);border-radius:20px;padding:24px;width:min(420px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line)}
 .ab h2{margin:0 0 4px}.ab p{margin:0 0 16px}
 .ab input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:6px 0;min-height:46px}
 .ab .g{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border-color:#dadce0;font-weight:600}
 .ab .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:14px 0 6px}.ab .or:before,.ab .or:after{content:"";flex:1;height:1px;background:var(--line)}
 .ab .pri{width:100%;margin-top:8px}.ab .lnk{background:none;border:0;color:var(--blue);padding:0;min-height:36px;text-decoration:underline}
-.ab .err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 0}.ab .ok{color:var(--ok)}
+.ab .fl{display:block;font-size:13px;font-weight:600;margin:10px 0 0}.ab .err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 0}.ab .ok{color:var(--ok)}
 .ab .row2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}`;
 document.head.appendChild(css);
 
@@ -32,21 +32,21 @@ function form(){m.innerHTML=`<div class="ab" role="dialog" aria-modal="true" ari
 <h2 id="aht">${mode==='up'?'Create your account':mode==='reset'?'Reset password':'Sign in to OpenMed'}</h2>
 <p class="mut small">${mode==='reset'?'We\'ll email you a link to set a new password.':'Your progress syncs across all your devices.'}</p>
 ${mode==='reset'?'':`<button class="g" data-a="google">${G}Continue with Google</button><div class="or">or with email</div>`}
-<form id="af" novalidate>${mode==='up'?'<input id="an" placeholder="Your name" autocomplete="name" maxlength="40">':''}
-<input id="ae" type="email" placeholder="Email" autocomplete="email" inputmode="email">
-${mode==='reset'?'':`<input id="ap" type="password" placeholder="Password${mode==='up'?' (6+ characters)':''}" autocomplete="${mode==='up'?'new-password':'current-password'}">`}
+<form id="af" novalidate>${mode==='up'?'<label class="fl" for="an">Your name</label><input id="an" name="name" placeholder="e.g. Sara Ahmed…" autocomplete="name" maxlength="40">':''}
+<label class="fl" for="ae">Email</label><input id="ae" name="email" type="email" placeholder="name@example.com…" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off">
+${mode==='reset'?'':`<label class="fl" for="ap">Password</label><input id="ap" name="password" type="password" placeholder="${mode==='up'?'At least 6 characters…':'Your password…'}" autocomplete="${mode==='up'?'new-password':'current-password'}">`}
 <button class="pri" type="submit">${mode==='up'?'Create account':mode==='reset'?'Send reset link':'Sign in'}</button></form>
 <p class="err" id="aerr" aria-live="polite"></p>
 <div class="row2">${mode==='in'?'<button class="lnk" data-a="up">Create an account</button><button class="lnk" data-a="reset">Forgot password?</button>':'<button class="lnk" data-a="in">Back to sign in</button>'}<button class="lnk" data-a="close">Close</button></div></div>`;
 m.querySelector('#af').addEventListener('submit',submit)}
 const err=(t,ok)=>{const e=m.querySelector('#aerr');e.textContent=t;e.classList.toggle('ok',!!ok)};
-function open(md){mode=md||'in';form();m.hidden=false;setTimeout(()=>{const f=m.querySelector('input');f&&f.focus()},50)}
+function open(md){mode=md||'in';form();m.hidden=false;if(matchMedia('(pointer:fine)').matches)setTimeout(()=>{const f=m.querySelector('input');f&&f.focus()},50)}
 const close=()=>{m.hidden=true};
-async function submit(e){e.preventDefault();const em=m.querySelector('#ae').value.trim(),pw=(m.querySelector('#ap')||{}).value||'';const btn=m.querySelector('#af .pri');btn.disabled=true;err('');
+async function submit(e){e.preventDefault();const em=m.querySelector('#ae').value.trim(),pw=(m.querySelector('#ap')||{}).value||'';const btn=m.querySelector('#af .pri'),lbl=btn.textContent;btn.disabled=true;btn.textContent=mode==='up'?'Creating account…':mode==='reset'?'Sending…':'Signing in…';err('');
 try{if(mode==='reset'){await auth.sendPasswordResetEmail(em);err('Check your inbox for the reset link.',true)}
 else if(mode==='up'){const nm=(m.querySelector('#an').value||'').trim();if(!nm){err('Enter your name.');btn.disabled=false;return}
 const c=await auth.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:nm});c.user.sendEmailVerification().catch(()=>{});paint(c.user);OM.setUser({name:nm,photo:''});push();close()}
-else{await auth.signInWithEmailAndPassword(em,pw);close()}}catch(x){err(nice(x))}btn.disabled=false}
+else{await auth.signInWithEmailAndPassword(em,pw);close()}}catch(x){err(nice(x));const f=m.querySelector(x.code&&/password/.test(x.code)?'#ap':'#ae');f&&f.focus()}btn.disabled=false;btn.textContent=lbl}
 async function google(){err('');const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
 try{await auth.signInWithPopup(p);close()}catch(x){if(x.code==='auth/popup-blocked'){auth.signInWithRedirect(p)}else err(nice(x))}}
 m.addEventListener('click',e=>{if(e.target===m)return close();const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -55,7 +55,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();const mn=do
 
 const nm=u=>u.displayName||(u.email||'').split('@')[0]||'Student';
 function paint(u){if(!u){box.innerHTML='<button class="signin">Sign in</button>';box.firstChild.onclick=()=>open('in');return}
-const n=nm(u);box.innerHTML=`<button class="av" aria-label="Account: ${esc(n)}">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:esc(n[0].toUpperCase())}</button>`;
+const n=nm(u);box.innerHTML=`<button class="av" aria-label="Account: ${esc(n)}">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" width="38" height="38" referrerpolicy="no-referrer">`:esc(n[0].toUpperCase())}</button>`;
 box.firstChild.onclick=ev=>{ev.stopPropagation();const old=document.querySelector('.menu');if(old)return old.remove();
 const d=document.createElement('div');d.className='menu';d.innerHTML=`<b></b><small></small><button class="pri">Sign out</button>`;d.querySelector('b').textContent=n;d.querySelector('small').textContent=u.email||'';
 d.querySelector('button').onclick=async()=>{d.remove();await auth.signOut();OM.set({})};document.body.appendChild(d)};}

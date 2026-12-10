@@ -19,7 +19,8 @@
 <meta name="twitter:description" content="12 units · 64 lessons · clinical cases · practice questions · flashcards.">
 <meta name="twitter:image" content="https://openmed-psi.vercel.app/og.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#b3261e">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,7 +41,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
 h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
-button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
+html{scroll-padding-top:76px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a[data-btn]{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;transition:transform .12s,border-color .15s,background-color .15s}
+a[data-btn]{display:inline-flex;align-items:center;text-decoration:none}
+button:active:not(:disabled),a[data-btn]:active{transform:scale(.98)}
+@media(hover:hover){button:hover:not(:disabled),a[data-btn]:hover{border-color:var(--mut)}.pri:hover:not(:disabled){filter:brightness(1.08)}.nl a:hover{color:var(--ink)}#logo:hover i{text-decoration:underline}}
+button:disabled{opacity:.6;cursor:default}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:10px}
+#app:focus{outline:none}
+.stat b,.tg b,.ts b,.streak span,.les span:last-child{font-variant-numeric:tabular-nums}
 button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
 .mut{color:var(--mut)}.small{font-size:14px}
@@ -59,19 +68,20 @@ nav b i{color:var(--red);font-style:normal}
 #logo{color:inherit;text-decoration:none;display:inline-block;padding:8px 0}
 .burger{display:none;flex:none;width:44px;height:44px;padding:0;border-radius:10px;place-items:center;background:var(--card)}.burger svg{width:22px;height:22px}
 .streak{flex:none;display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px;padding:6px 11px;border-radius:999px;background:var(--card);color:var(--mut);text-decoration:none;min-height:36px}.streak.hot{color:#ea580c}.streak svg{width:18px;height:18px}
-#mnav{position:fixed;top:61px;left:0;right:0;z-index:25;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 22px 30px -22px rgba(0,0,0,.6);max-height:calc(100vh - 61px);overflow:auto}#mnav[hidden]{display:none}
+#mnav{overscroll-behavior:contain;position:fixed;top:61px;left:0;right:0;z-index:25;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 22px 30px -22px rgba(0,0,0,.6);max-height:calc(100vh - 61px);overflow:auto}#mnav[hidden]{display:none}
 #mnav a,#mnav button{display:flex;width:100%;padding:14px 12px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;color:var(--ink);background:none;border:0;min-height:52px;align-items:center;text-align:left}
 #mnav a.on{background:var(--card)}#mnav hr{border:0;border-top:1px solid var(--line);margin:6px 0}
 @media(max-width:760px){.nl{display:none}.burger{display:grid}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:90vw;text-align:center}#toast[hidden]{display:none}
 </style>
-<nav><div class="wrap"><b><a href="#home" id="logo" aria-label="OpenMed home">Open<i>Med</i></a></b>
+<a class="skip" href="#app" id="skiplink">Skip to content</a>
+<nav><div class="wrap"><b translate="no"><a href="#home" id="logo" aria-label="OpenMed home">Open<i>Med</i></a></b>
 <div class="nl"><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cases" data-v="cases">Cases</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search">Search</a></div><a href="#home" class="streak" id="stk" aria-label="Daily streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.2-1.2 4.8-2.6 6.6C8 10.4 7 12 7 14.3A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.2c0-2-.9-3.4-1.9-4.6-.3 1.2-1 2.1-2 2.4.5-2.9-.3-6.6-1.1-10.1zm0 20a7.5 7.5 0 0 1-7.5-7.6c0-3.1 1.5-5.2 3-7 1.3-1.6 2.6-3 2-5.4h.1C14 4 18.5 8.6 18.5 14.4A7.4 7.4 0 0 1 12 22z"/></svg><span>0</span></a><span id="acct"></span><button class="burger" id="bgr" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>
 <div id="mnav" hidden><a href="#home" data-v="home">Course</a><a href="#practice" data-v="practice">Practice</a><a href="#cases" data-v="cases">Cases</a><a href="#cards" data-v="cards">Flashcards</a><a href="#progress" data-v="progress">Progress</a><a href="#search" data-v="search">Search</a><hr><button data-install>Install app on your phone</button></div>
 <div id="toast" hidden role="status"></div>
 <div id="inst" hidden></div>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 <div id="zoom" hidden><figure><img alt=""><figcaption></figcaption></figure></div>
 
 <style>
@@ -99,7 +109,7 @@ nav b i{color:var(--red);font-style:normal}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;background:var(--bg)}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
 .opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
-.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .4s}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
 .flash{position:relative;overflow:hidden;width:100%;min-height:290px;border-radius:20px;border:1px solid var(--line);background:var(--bg);padding:0;text-align:left;display:flex;flex-direction:column;box-shadow:0 14px 30px -20px rgba(0,0,0,.45)}
 .flash .top{display:flex;align-items:center;gap:8px;padding:11px 18px;background:var(--uc);color:#fff;font-size:13px;font-weight:600}
 .flash .top svg{width:18px;height:18px;flex:none}
@@ -114,7 +124,7 @@ nav b i{color:var(--red);font-style:normal}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
-.picker button{min-height:96px;text-align:left;padding:16px;background:var(--bg);font-weight:700}
+.picker>*{min-height:96px;text-align:left;padding:16px;background:var(--bg);font-weight:700}
 .picker small{display:block;color:var(--mut);font-weight:400}
 input[type=search]{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
 .hit{display:block;width:100%;text-align:left;padding:12px 16px;margin:8px 0;background:var(--bg);height:auto}
@@ -124,11 +134,11 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
 .deck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;margin:8px 0;background:var(--bg)}.deck.on{border-color:var(--uc);box-shadow:inset 4px 0 0 var(--uc)}.deck span:last-child{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}.deck em{font-style:normal;color:var(--uc);font-weight:700}
 .sticky{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);margin-top:16px}
 .ud{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}.ud summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:56px}.ud summary::-webkit-details-marker{display:none}.ud[open] summary{border-bottom:1px solid var(--line)}.ud .lessons{padding:0 12px 12px}.ud small{display:block;color:var(--mut);font-size:13px;font-weight:400}
-button.unit{text-align:left;height:auto;display:block;border-color:var(--uc)}
+.unit.live{text-align:left;height:auto;display:block;border-color:var(--uc)}
 .scroll{overflow-x:auto;max-width:100%}.reader table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.reader th,.reader td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}.reader th{font-weight:700}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:18px 0 22px}.gal figcaption{grid-column:1/-1;font-size:13px;color:var(--mut)}.gal figcaption a{color:inherit}
 .ph{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;height:auto;display:flex;flex-direction:column;gap:8px;align-items:center;cursor:zoom-in}.ph img{width:100%;height:220px;object-fit:contain}.gal.one .ph img{height:min(60vw,380px)}.ph span{font-size:13px;color:#4a4f55;text-align:center;line-height:1.3}
-#zoom{position:fixed;inset:0;z-index:20;background:rgba(10,12,15,.86);display:grid;place-items:center;padding:20px;cursor:zoom-out}#zoom[hidden]{display:none}#zoom figure{margin:0;background:#fff;border-radius:16px;padding:16px;max-width:min(94vw,900px);max-height:92vh;display:flex;flex-direction:column;gap:10px}#zoom img{max-width:100%;max-height:calc(92vh - 80px);object-fit:contain}#zoom figcaption{color:#333;font-size:14px;text-align:center}
+#zoom{position:fixed;inset:0;overscroll-behavior:contain;z-index:20;background:rgba(10,12,15,.86);display:grid;place-items:center;padding:20px;cursor:zoom-out}#zoom[hidden]{display:none}#zoom figure{margin:0;background:#fff;border-radius:16px;padding:16px;max-width:min(94vw,900px);max-height:92vh;display:flex;flex-direction:column;gap:10px}#zoom img{max-width:100%;max-height:calc(92vh - 80px);object-fit:contain}#zoom figcaption{color:#333;font-size:14px;text-align:center}
 .today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 28px;background:var(--card)}
 @media(max-width:640px){.today{grid-template-columns:1fr}}
 .tg,.ts{display:flex;gap:14px;align-items:center}.tg b,.ts b{font:700 22px/1.1 "Inter Tight",Inter,sans-serif;display:block}.tg small,.ts small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
@@ -142,7 +152,7 @@ button.unit{text-align:left;height:auto;display:block;border-color:var(--uc)}
 .vit{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.vit span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
 .stp{margin:18px 0}.stp .lbl{font-size:13px;font-weight:700;color:var(--uc);text-transform:none}
 .dx{border-radius:14px;padding:18px;background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid var(--ok);margin:18px 0}
-#inst{position:fixed;inset:0;z-index:45;background:rgba(10,12,15,.6);display:grid;place-items:center;padding:16px}#inst[hidden]{display:none}#inst .ab{background:var(--bg);border-radius:20px;padding:24px;width:min(420px,100%);border:1px solid var(--line)}#inst ol{padding-left:20px}#inst li{margin:8px 0}
+#inst{position:fixed;inset:0;overscroll-behavior:contain;z-index:45;background:rgba(10,12,15,.6);display:grid;place-items:center;padding:16px}#inst[hidden]{display:none}#inst .ab{background:var(--bg);border-radius:20px;padding:24px;width:min(420px,100%);border:1px solid var(--line)}#inst ol{padding-left:20px}#inst li{margin:8px 0}
 .unithead{display:flex;align-items:center;gap:10px}.unithead svg{width:26px;height:26px;color:var(--uc)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
 .stat{background:var(--card);border-radius:14px;padding:16px}.stat b{display:block;font:700 clamp(28px,4vw,40px) "Inter Tight"}
@@ -190,7 +200,7 @@ const circuit=`<svg viewBox="0 0 520 340" role="img" aria-label="Diagram of bloo
 <path d="M330 45H480V138H404" marker-end="url(#ar)"/><path d="M345 166V178" marker-end="url(#ar)"/><path d="M400 210H450V295H334" marker-end="url(#ar)"/></g>
 <g font-size="12" fill="var(--mut)"><text x="8" y="130" transform="rotate(-90 14 130)">pulmonary artery</text><text x="76" y="290">venae cavae</text><text x="400" y="38">pulmonary veins</text><text x="404" y="288">aorta</text>
 <text x="182" y="176">tricuspid</text><text x="352" y="176">mitral</text></g>
-<circle r="7" fill="var(--ink)"><animateMotion dur="7s" repeatCount="indefinite" path="M190 295H70V138H175V210H40V45H330H480V138H345V210H450V295H190"/></circle>
+<circle r="7" fill="var(--ink)"><animateMotion dur="4.5s" repeatCount="1" fill="freeze" path="M190 295H70V138H175V210H40V45H330H480V138H345V210H450V295H190"/></circle>
 </svg>`;
 const ecg=`<svg viewBox="0 0 520 260" role="img" aria-label="One ECG beat with P wave, QRS complex and T wave labelled">
 <g stroke="var(--line)">${Array.from({length:27},(_,i)=>`<line x1="${i*20}" y1="0" x2="${i*20}" y2="260"/>`).join('')}${Array.from({length:14},(_,i)=>`<line x1="0" y1="${i*20}" x2="520" y2="${i*20}"/>`).join('')}</g>
@@ -451,47 +461,47 @@ let toastT;const toast=t=>{const el=document.getElementById('toast');el.textCont
 const paintStk=()=>{const el=document.getElementById('stk');if(!el)return;const n=streak();el.className='streak'+(n?' hot':'');el.querySelector('span').textContent=n;el.setAttribute('aria-label',n+'-day streak')};
 const award=n=>{S.days=S.days||{};const k=dkey(0),b=S.days[k]||0;S.days[k]=b+n;const ks=Object.keys(S.days).sort();while(ks.length>120)delete S.days[ks.shift()];if(b<goal()&&S.days[k]>=goal())toast('Daily goal done — '+streak()+'-day streak!');paintStk()};
 const ring=(v,g)=>{const p=Math.min(1,v/g),r=32,c=2*Math.PI*r;return `<svg viewBox="0 0 80 80" class="ring" aria-hidden="true"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${p>=1?'var(--ok)':'var(--red)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}" transform="rotate(-90 40 40)"/></svg>`};
-const todayCard=()=>{const v=pts(0),g=goal(),n=streak(),met=v>=g;const wk=Array.from({length:7},(_,i)=>6-i).map(o=>{const d=new Date();d.setDate(d.getDate()-o);return `<i class="${pts(o)>=g?'on':''} ${o===0?'td':''}" title="${d.toDateString()}">${'SMTWTFS'[d.getDay()]}</i>`}).join('');
+const todayCard=()=>{const v=pts(0),g=goal(),n=streak(),met=v>=g;const wk=Array.from({length:7},(_,i)=>6-i).map(o=>{const d=new Date();d.setDate(d.getDate()-o);return `<i class="${pts(o)>=g?'on':''} ${o===0?'td':''}" title="${new Intl.DateTimeFormat(undefined,{weekday:'long',month:'short',day:'numeric'}).format(d)}">${'SMTWTFS'[d.getDay()]}</i>`}).join('');
 const nc=CASES.find(c=>!S.cases[c.id]);
 return `<div class="today"><div class="tg">${ring(v,g)}<div><b>${Math.min(v,g)} / ${g}</b>points today<small>${met?'Goal done — see you tomorrow':'Lesson or case +5 · question or card +1'}</small></div></div>
 <div class="ts ${n?'hot':''}">${FLAME}<div><b>${n} day${n===1?'':'s'}</b>streak<small>${n?(met?'Kept alive today':'Hit today\'s goal to keep it'):'Hit your goal to start one'}</small><div class="week">${wk}</div></div></div>
 <div class="tq"><span>Daily goal</span>${[[10,'Light'],[20,'Regular'],[40,'Intense']].map(([x,l])=>`<button class="chip ${g===x?'on':''}" data-goal="${x}">${l} · ${x}</button>`).join('')}</div>
-<div class="tb"><button class="pri" data-go="lesson-${next()}">${doneN()?'Continue lesson':'Start first lesson'}</button><button data-go="cards">Review ${due().length} cards</button>${nc?`<button data-go="case-${CASES.indexOf(nc)}">Try a case</button>`:''}</div></div>`};
+<div class="tb"><a class="pri" href="#lesson-${next()}" data-btn>${doneN()?'Continue lesson':'Start first lesson'}</a><a href="#cards" data-btn>Review ${due().length} cards</a>${nc?`<a href="#case-${CASES.indexOf(nc)}" data-btn>Try a case</a>`:''}</div></div>`};
 /* ---------- clinical cases ---------- */
 const CASES=[];let cs={i:-1,step:0,picked:null,right:0,log:[]};
 const caseView=()=>{const c=CASES[cs.i],u=UN[c.u]||{name:'',c:'var(--red)'};const fin=cs.step>=c.steps.length;
 const hist=cs.log.map((h,k)=>{const st=c.steps[k];return `<div class="stp"><p class="lbl">Step ${k+1} of ${c.steps.length}</p><h3>${st.q}</h3><p class="opt ${h.p===st.a?'right':'wrong'}" style="pointer-events:none">${st.o[h.p]}</p>${h.p!==st.a?`<p class="opt right" style="pointer-events:none">${st.o[st.a]}</p>`:''}<div class="note"><b>${h.p===st.a?'Correct.':'Not quite.'}</b> ${st.e}</div></div>`}).join('');
 let cur='';if(!fin){const st=c.steps[cs.step];cur=`<div class="stp" id="cur"><p class="lbl">Step ${cs.step+1} of ${c.steps.length}</p><h3>${st.q}</h3>${st.o.map((t,k)=>`<button class="opt ${cs.picked===null?'':k===st.a?'right':k===cs.picked?'wrong':''}" data-copt="${k}" ${cs.picked!==null?'disabled':''}>${t}</button>`).join('')}${cs.picked!==null?`<div class="note" style="margin-top:10px"><b>${cs.picked===st.a?'Correct.':'Not quite.'}</b> ${st.e}</div><div class="row"><button class="pri" data-cnext>${cs.step+1<c.steps.length?'Next step →':'See the diagnosis →'}</button></div>`:''}</div>`}
 const li=L.findIndex(l=>l.t===c.lesson),ni=CASES.findIndex((x,k)=>k!==cs.i&&!S.cases[x.id]);
-const end=fin?`<div class="dx" id="cur"><p class="lbl" style="color:var(--ok);font-weight:700;margin:0">Diagnosis · you got ${cs.right} of ${c.steps.length}</p><h2 style="margin:6px 0 10px">${c.dx}</h2><ul>${c.teach.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="row">${ni>=0?`<button class="pri" data-go="case-${ni}">Next case →</button>`:''}${li>=0?`<button data-go="lesson-${li}">Review the lesson</button>`:''}<button data-go="cases">All cases</button></div>`:'';
+const end=fin?`<div class="dx" id="cur"><p class="lbl" style="color:var(--ok);font-weight:700;margin:0">Diagnosis · you got ${cs.right} of ${c.steps.length}</p><h2 style="margin:6px 0 10px">${c.dx}</h2><ul>${c.teach.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="row">${ni>=0?`<a class="pri" href="#case-${ni}" data-btn>Next case →</a>`:''}${li>=0?`<a href="#lesson-${li}" data-btn>Review the lesson</a>`:''}<a href="#cases" data-btn>All cases</a></div>`:'';
 return `<section class="band"><div class="reader" style="--uc:${u.c}"><p class="small mut">Clinical case · ${u.name}</p><h1>${c.t}</h1><div class="pt"><h3>${c.who}</h3>${c.stem}${c.v?`<div class="vit">${c.v.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>${hist}${cur}${end}<p class="small mut" style="margin-top:24px">Fictional teaching case. Not medical advice.</p></div></section>`};
 /* ---------- views ---------- */
-const gal=im=>!im||!im.length?'':`<figure class="gal ${im.length===1?'one':''}">${im.map(([s,c])=>`<button class="ph" data-zoom="${s}" data-cap="${c}"><img src="img/${s}.webp" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('')}<figcaption>Illustrations: <a href="https://smart.servier.com/" target="_blank" rel="noopener">Servier Medical Art</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (cropped). Tap to enlarge.</figcaption></figure>`;
+const gal=im=>!im||!im.length?'':`<figure class="gal ${im.length===1?'one':''}">${im.map(([s,c])=>`<button class="ph" data-zoom="${s}" data-cap="${c}"><img src="img/${s}.webp" alt="${c}" loading="lazy" decoding="async" width="${(window.IMGDIM&&IMGDIM[s]||[900,900])[0]}" height="${(window.IMGDIM&&IMGDIM[s]||[900,900])[1]}"><span>${c}</span></button>`).join('')}<figcaption>Illustrations: <a href="https://smart.servier.com/" target="_blank" rel="noopener">Servier Medical Art</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (cropped). Tap to enlarge.</figcaption></figure>`;
 const app=document.getElementById('app');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const doneN=u=>L.filter(l=>S.done[l.t]&&(!u||l.u===u)).length;
 const ofU=u=>L.map((l,i)=>i).filter(i=>L[i].u===u);
 const next=()=>{const ord=UO.flatMap(u=>ofU(u));const i=ord.find(i=>!S.done[L[i].t]);return i===undefined?ord[0]:i};
-const unitList=u=>{const idx=ofU(u),c=UN[u],open=false;return `<details class="ud" style="--uc:${c.c}" ${open?'open':''}><summary><span class="unithead">${ICON[u]}<span><b>Unit ${c.n} · ${c.name}</b><small>${doneN(u)} of ${idx.length} lessons done</small></span></span></summary><div class="lessons">${idx.map((i,k)=>`<button class="les ${S.done[L[i].t]?'done':''}" data-go="lesson-${i}"><span class="n">${S.done[L[i].t]?'✓':k+1}</span><span><b>${L[i].t}</b></span><span>${L[i].m} min</span></button>`).join('')}</div></details>`};
+const unitList=u=>{const idx=ofU(u),c=UN[u],open=false;return `<details class="ud" style="--uc:${c.c}" ${open?'open':''}><summary><span class="unithead">${ICON[u]}<span><b>Unit ${c.n} · ${c.name}</b><small>${doneN(u)} of ${idx.length} lessons done</small></span></span></summary><div class="lessons">${idx.map((i,k)=>`<a class="les ${S.done[L[i].t]?'done':''}" href="#lesson-${i}" data-btn><span class="n">${S.done[L[i].t]?'✓':k+1}</span><span><b>${L[i].t}</b></span><span>${L[i].m} min</span></a>`).join('')}</div></details>`};
 const V={
-home(){return `<section class="band"><div class="wrap hero"><div>${who?`<p class="small mut" style="margin:0 0 8px">Welcome back, <b style="color:var(--ink)">${esc(who.name.split(' ')[0])}</b></p>`:''}<h1>Medical school, start to finish — free.</h1><p class="mut">Clear lessons, diagrams, exam-style questions and spaced-repetition flashcards. ${UO.length===UNITS.length?`All ${UNITS.length} units are open`:`${UO.length} of ${UNITS.length} units are open now`} — ${L.length} lessons, ${Q.length} questions, ${F.length} flashcards.</p><div class="bar" style="margin:16px 0 8px"><i style="width:${doneN()/L.length*100}%"></i></div><p class="small mut">${doneN()} of ${L.length} lessons done · ${due().length} cards due today</p><div class="row"><button class="pri" data-go="lesson-${next()}">${doneN()?'Continue':'Start'} learning</button><button data-go="cards">Review cards</button></div></div><div class="fig">${circuit}</div></div></section>
+home(){return `<section class="band"><div class="wrap hero"><div>${who?`<p class="small mut" style="margin:0 0 8px">Welcome back, <b style="color:var(--ink)">${esc(who.name.split(' ')[0])}</b></p>`:''}<h1>Medical school, start to finish — free.</h1><p class="mut">Clear lessons, diagrams, exam-style questions and spaced-repetition flashcards. ${UO.length===UNITS.length?`All ${UNITS.length} units are open`:`${UO.length} of ${UNITS.length} units are open now`} — ${L.length} lessons, ${Q.length} questions, ${F.length} flashcards.</p><div class="bar" style="margin:16px 0 8px"><i style="width:${doneN()/L.length*100}%"></i></div><p class="small mut">${doneN()} of ${L.length} lessons done · ${due().length} cards due today</p><div class="row"><a class="pri" href="#lesson-${next()}" data-btn>${doneN()?'Continue':'Start'} learning</a><a href="#cards" data-btn>Review cards</a></div></div><div class="fig">${circuit}</div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap">${todayCard()}<h2 style="margin-top:8px">Your units</h2>${UO.map(unitList).join('')}
-<h2 style="margin-top:44px">The full course</h2><p class="mut">Units unlock as they're written and reviewed.</p><div class="units">${UNITS.map((u,i)=>{const id=UO.find(x=>UN[x].n===i+1);if(!id)return `<div class="unit"><small>Unit ${i+1} · coming soon</small><b>${u[0]}</b><small>${u[1]}</small></div>`;return `<button class="unit live" style="--uc:${UN[id].c}" data-go="lesson-${ofU(id)[0]}"><small>Unit ${i+1} · open</small><b>${u[0]}</b><small>${ofU(id).length} lessons · ${Q.filter(q=>q[4]===id).length} questions · ${F.filter(f=>f[2]===id).length} cards</small></button>`}).join('')}</div></div></section>`},
+<h2 style="margin-top:44px">The full course</h2><p class="mut">Units unlock as they're written and reviewed.</p><div class="units">${UNITS.map((u,i)=>{const id=UO.find(x=>UN[x].n===i+1);if(!id)return `<div class="unit"><small>Unit ${i+1} · coming soon</small><b>${u[0]}</b><small>${u[1]}</small></div>`;return `<a class="unit live" style="--uc:${UN[id].c}" href="#lesson-${ofU(id)[0]}" data-btn><small>Unit ${i+1} · open</small><b>${u[0]}</b><small>${ofU(id).length} lessons · ${Q.filter(q=>q[4]===id).length} questions · ${F.filter(f=>f[2]===id).length} cards</small></a>`}).join('')}</div></div></section>`},
 lesson(i){const l=L[i];if(!l)return V.home();const idx=ofU(l.u),k=idx.indexOf(i),nx=idx[k+1];return `<section class="band"><div class="reader"><p class="small mut">${UN[l.u].name} · Lesson ${k+1} of ${idx.length} · ${l.m} min</p><h1>${l.t}</h1>${gal(l.img)}${l.fig?`<div class="fig">${l.fig}</div>`:''}${l.body.replace(/<table/g,'<div class="scroll"><table').replace(/<\/table>/g,'</table></div>')}${l.fig2?`<div class="fig">${l.fig2}</div>`:''}<div class="key"><h3>Key points</h3><ul>${l.key.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-<div class="row"><button class="pri" data-done="${i}">${S.done[L[i].t]?'Completed ✓':'Mark complete'}</button>${nx!==undefined?`<button data-go="lesson-${nx}">Next lesson →</button>`:`<button data-go="practice-${UO.indexOf(l.u)+1}">Practice ${UN[l.u].name} →</button>`}<button data-lcards="${i}">Flashcards for this lesson</button><button data-go="home">All lessons</button></div></div></section>`},
-practice(n){if(n===undefined||isNaN(n))return `<section class="band"><div class="q"><h1>Practice questions</h1><p class="mut">Pick a set. Questions come in random order with an explanation after each one.</p><div class="picker">${UO.map((u,k)=>`<button data-go="practice-${k+1}" style="--uc:${UN[u].c};border-left:4px solid var(--uc)">${UN[u].name}<small>${Q.filter(q=>q[4]===u).length} questions</small></button>`).join('')}<button data-go="practice-0">Mixed<small>All ${Q.length} questions</small></button></div></div></section>`;
+<div class="row"><button class="pri" data-done="${i}">${S.done[L[i].t]?'Completed ✓':'Mark complete'}</button>${nx!==undefined?`<a href="#lesson-${nx}" data-btn>Next lesson →</a>`:`<a href="#practice-${UO.indexOf(l.u)+1}" data-btn>Practice ${UN[l.u].name} →</a>`}<button data-lcards="${i}">Flashcards for this lesson</button><a href="#home" data-btn>All lessons</a></div></div></section>`},
+practice(n){if(n===undefined||isNaN(n))return `<section class="band"><div class="q"><h1>Practice questions</h1><p class="mut">Pick a set. Questions come in random order with an explanation after each one.</p><div class="picker">${UO.map((u,k)=>`<a href="#practice-${k+1}" data-btn style="--uc:${UN[u].c};border-left:4px solid var(--uc)">${UN[u].name}<small>${Q.filter(q=>q[4]===u).length} questions</small></a>`).join('')}<a href="#practice-0" data-btn>Mixed<small>All ${Q.length} questions</small></a></div></div></section>`;
 const u=n?UO[n-1]:null;qi=0;score=0;picked=null;order=Q.map((q,i)=>i).filter(i=>!u||Q[i][4]===u).sort(()=>Math.random()-.5);return qView()},
 cards(){if(pend){const m=pend;pend=null;const ids=inSel();deck=m==='due'?ids.filter(isDue):ids.slice().sort(()=>Math.random()-.5);ci=0;flip=false;return cView()}return cPick()},
-cases(){return `<section class="band"><div class="wrap"><h1>Clinical cases</h1><p class="mut">Real-style patient stories. Work through each step like a doctor would, then see the diagnosis and teaching points. ${Object.keys(S.cases).length} of ${CASES.length} solved.</p><div class="cgrid">${CASES.map((c,k)=>{const u=UN[c.u]||{name:'',c:'var(--red)'},r=S.cases[c.id];return `<button class="cc" style="--uc:${u.c}" data-go="case-${k}"><small>${u.name}</small><b>${c.t}</b><small>${c.teaser}</small>${r?`<small class="ok">✓ Solved · ${r.s}/${r.of}</small>`:''}</button>`}).join('')}</div></div></section>`},
+cases(){return `<section class="band"><div class="wrap"><h1>Clinical cases</h1><p class="mut">Real-style patient stories. Work through each step like a doctor would, then see the diagnosis and teaching points. ${Object.keys(S.cases).length} of ${CASES.length} solved.</p><div class="cgrid">${CASES.map((c,k)=>{const u=UN[c.u]||{name:'',c:'var(--red)'},r=S.cases[c.id];return `<a class="cc" style="--uc:${u.c}" href="#case-${k}" data-btn><small>${u.name}</small><b>${c.t}</b><small>${c.teaser}</small>${r?`<small class="ok">✓ Solved · ${r.s}/${r.of}</small>`:''}</a>`}).join('')}</div></div></section>`},
 case(n){if(!CASES[n])return V.cases();if(cs.i!==n)cs={i:n,step:0,picked:null,right:0,log:[]};return caseView()},
-search(){return `<section class="band"><div class="q"><h1>Search</h1><input type="search" id="sq" placeholder="Try ‘mitral’, ‘FRC’ or ‘troponin’" autocomplete="off"><div id="sr"><p class="small mut">Searches lessons and flashcards.</p></div></div></section>`},
+search(){return `<section class="band"><div class="q"><h1>Search</h1><input type="search" id="sq" name="q" aria-label="Search lessons and flashcards" placeholder="Try “mitral”, “FRC” or “troponin”…" autocomplete="off" spellcheck="false" enterkeyhint="search"><div id="sr" aria-live="polite"><p class="small mut">Searches lessons and flashcards.</p></div></div></section>`},
 progress(){const a=Object.values(S.quiz);const right=a.filter(Boolean).length;const learned=Object.values(S.cards).filter(c=>c.box>=3).length;
 return `<section class="band"><div class="wrap"><h1>Your progress</h1><div class="stats"><div class="stat"><b>${doneN()}/${L.length}</b>lessons done</div><div class="stat"><b>${a.length?Math.round(right/a.length*100):0}%</b>question accuracy</div><div class="stat"><b>${a.length}/${Q.length}</b>questions tried</div><div class="stat"><b>${learned}/${F.length}</b>cards well learned</div><div class="stat"><b>${Object.keys(S.cases).length}/${CASES.length}</b>cases solved</div><div class="stat"><b>${streak()}</b>day streak</div></div>
 ${UO.map(u=>`<h3 style="margin-top:20px">${UN[u].name}</h3>${ofU(u).map(i=>`<p>${S.done[L[i].t]?'✓':'○'} ${L[i].t}</p>`).join('')}`).join('')}
 <div class="row"><button data-reset>Reset all progress</button></div><p class="small mut">${who?'Synced to your account.':'Saved in this browser — sign in to sync across devices.'}</p></div></section>`}};
 
 let qi=0,score=0,order=[],picked=null;
-function qView(){if(qi>=order.length)return `<section class="band"><div class="q"><h1>${score} / ${order.length}</h1><p class="mut">Round finished. Wrong answers are worth re-reading in the lesson.</p><div class="row"><button class="pri" data-go="practice">Another set</button><button data-go="home">Back to lessons</button></div></div></section>`;
+function qView(){if(qi>=order.length)return `<section class="band"><div class="q"><h1>${score} / ${order.length}</h1><p class="mut">Round finished. Wrong answers are worth re-reading in the lesson.</p><div class="row"><a class="pri" href="#practice" data-btn>Another set</a><a href="#home" data-btn>Back to lessons</a></div></div></section>`;
 const [s,o,a,e,u]=Q[order[qi]];return `<section class="band"><div class="q"><p class="small mut">${UN[u].name} · Question ${qi+1} of ${order.length} · score ${score}</p><div class="bar"><i style="width:${qi/order.length*100}%"></i></div><h2 style="margin-top:18px">${s}</h2>${o.map((t,k)=>`<button class="opt ${picked===null?'':k===a?'right':k===picked?'wrong':''}" data-opt="${k}" ${picked!==null?'disabled':''}>${t}</button>`).join('')}${picked!==null?`<div class="note" style="margin-top:12px"><b>${picked===a?'Correct.':'Not quite.'}</b> ${e}</div><div class="row"><button class="pri" data-next>Next →</button></div>`:''}</div></section>`}
 let deck=[],ci=0,flip=false;
 let cf={u:'all',l:-1},pend=null;
@@ -503,26 +513,28 @@ const lessons=cf.u==='all'?'':`<h3 style="margin-top:22px">Lesson</h3><button cl
 return `<section class="band"><div class="q"><h1>Flashcards</h1><p class="mut">Pick a course and a lesson, then study what's due or the whole set.</p><h3 style="margin-top:18px">Course</h3><div class="chips"><button class="chip ${cf.u==='all'?'on':''}" data-cu="all">All courses</button>${units.map(u=>`<button class="chip ${cf.u===u?'on':''}" data-cu="${u}">${UN[u].name}</button>`).join('')}</div>${lessons}
 <div class="sticky"><p class="small mut" style="margin:0 0 8px"><b style="color:var(--ink)">${esc(selName())}</b> · ${d} due of ${ids.length}</p><div class="row" style="margin:0"><button class="pri" data-study="due" ${d?'':'disabled'}>Study due (${d})</button><button data-study="all">Study all ${ids.length}</button></div></div></div></section>`}
 function startDeck(mode){const ids=inSel();deck=mode==='due'?ids.filter(isDue):ids.slice().sort(()=>Math.random()-.5);ci=0;flip=false;app.innerHTML=cView();window.scrollTo(0,0)}
-function cView(){if(!deck.length||ci>=deck.length)return `<section class="band"><div class="q"><h1>Deck done</h1><p class="mut">${esc(selName())} — nothing left due. Cards you know well come back after longer gaps (1, 3, 7, 16, then 35 days).</p><div class="row"><button class="pri" data-go="cards">Pick another deck</button><button data-study="all">Study this set again</button></div></div></section>`;
+function cView(){if(!deck.length||ci>=deck.length)return `<section class="band"><div class="q"><h1>Deck done</h1><p class="mut">${esc(selName())} — nothing left due. Cards you know well come back after longer gaps (1, 3, 7, 16, then 35 days).</p><div class="row"><a class="pri" href="#cards" data-btn>Pick another deck</a><button data-study="all">Study this set again</button></div></div></section>`;
 
 const id=deck[ci],[f,b,u]=F[id],c=UN[u],box=(S.cards[CK(id)]||{box:0}).box;
-return `<section class="band"><div class="q"><p class="small mut"><button data-go="cards" style="min-height:36px;padding:0 12px;margin-right:8px">← Decks</button>${esc(selName())} · card ${ci+1} of ${deck.length}</p><div class="boxes" style="--uc:${c.c}" title="Memory strength">${[1,2,3,4,5].map(k=>`<i class="${k<=box?'on':''}"></i>`).join('')}</div>
+return `<section class="band"><div class="q"><p class="small mut"><a href="#cards" data-btn style="min-height:36px;padding:0 12px;margin-right:8px">← Decks</a>${esc(selName())} · card ${ci+1} of ${deck.length}</p><div class="boxes" style="--uc:${c.c}" title="Memory strength">${[1,2,3,4,5].map(k=>`<i class="${k<=box?'on':''}"></i>`).join('')}</div>
 <button class="flash ${flip?'back':''}" data-flip style="--uc:${c.c}" aria-label="Flip card"><span class="top">${ICON[u]}<span>${c.name}</span><span>${flip?'Answer':'Question'}</span></span><span class="face"><span>${f}${flip?`<span class="ans">${b}</span>`:`<span class="hint">Tap to flip</span>`}</span></span>${WAVE[u]}<span class="fold"></span></button>
 ${flip?`<div class="grade"><button data-grade="0">Again</button><button data-grade="1">Hard</button><button class="pri" data-grade="2">Got it</button></div>`:''}</div></section>`}
 
 function doSearch(q){const r=document.getElementById('sr');q=q.trim().toLowerCase();if(q.length<2){r.innerHTML='<p class="small mut">Type at least 2 letters.</p>';return}
 const hl=t=>esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`);
 const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-const les=L.map((l,i)=>{const t=strip(l.body+' '+l.key.join(' '));const p=t.toLowerCase().indexOf(q);return (l.t.toLowerCase().includes(q)||p>=0)?`<button class="hit" data-go="lesson-${i}"><b>${hl(l.t)}</b><small>${UN[l.u].name} lesson${p>=0?' · …'+hl(t.slice(Math.max(0,p-40),p+70))+'…':''}</small></button>`:''}).join('');
+const les=L.map((l,i)=>{const t=strip(l.body+' '+l.key.join(' '));const p=t.toLowerCase().indexOf(q);return (l.t.toLowerCase().includes(q)||p>=0)?`<a class="hit" href="#lesson-${i}" data-btn><b>${hl(l.t)}</b><small>${UN[l.u].name} lesson${p>=0?' · …'+hl(t.slice(Math.max(0,p-40),p+70))+'…':''}</small></a>`:''}).join('');
 const cs=F.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q)).map(f=>`<div class="hit" style="border:1px solid var(--line);border-radius:10px"><b>${hl(f[0])}</b><small>${hl(f[1])}</small></div>`).join('');
 r.innerHTML=(les?`<h3 style="margin-top:18px">Lessons</h3>${les}`:'')+(cs?`<h3 style="margin-top:18px">Flashcards</h3>${cs}`:'')||'<p class="mut">No matches.</p>'}
 
 function render(){const h=(location.hash||'#home').slice(1);const m=h.match(/^(.*?)(?:-(\d+))?$/);const v=m[1],n=m[2]===undefined?undefined:+m[2];
 const nv=v==='lesson'?'home':v==='case'?'cases':v;document.querySelectorAll('.nl a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));closeMenu();paintStk();
 app.innerHTML=v==='lesson'?V.lesson(n):v==='practice'?V.practice(n):v==='case'?V.case(n):(V[v]||V.home)();window.scrollTo(0,0);
-const sq=document.getElementById('sq');if(sq){sq.addEventListener('input',()=>doSearch(sq.value));sq.focus()}}
+const sq=document.getElementById('sq');if(sq){sq.addEventListener('input',()=>doSearch(sq.value));if(matchMedia('(pointer:fine)').matches)sq.focus()}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)app.querySelectorAll('animateMotion').forEach(a=>a.remove());}
 const zm=document.getElementById('zoom');zm.addEventListener('click',()=>{zm.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')zm.hidden=true});
-app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+app.addEventListener('click',e=>{const la=e.target.closest('a[href^="#"]');if(la&&la.getAttribute('href')===(location.hash||'#home')){e.preventDefault();render();return}
+const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.zoom){zm.querySelector('img').src='img/'+d.zoom+'.webp';zm.querySelector('img').alt=d.cap;zm.querySelector('figcaption').textContent=d.cap+' · Servier Medical Art, CC BY 4.0';zm.hidden=false;return}
 if(d.go){if(location.hash==='#'+d.go)render();else location.hash=d.go;return}
 if(d.done){if(!S.done[L[+d.done].t])award(5);S.done[L[+d.done].t]=1;save(S);render()}
@@ -546,6 +558,7 @@ bg.addEventListener('click',e=>{e.stopPropagation();mn.hidden=!mn.hidden;bg.setA
 document.addEventListener('click',e=>{if(!mn.hidden&&!mn.contains(e.target)&&e.target!==bg)closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 mn.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();render()}});
+document.getElementById('skiplink').addEventListener('click',e=>{e.preventDefault();app.focus()});
 document.getElementById('logo').addEventListener('click',e=>{e.preventDefault();if((location.hash||'#home')!=='#home')location.hash='home';else{render();window.scrollTo({top:0,behavior:'smooth'})}});
 let dip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
 const inst=document.getElementById('inst');
@@ -561,6 +574,7 @@ const add=U=>{UN[U.id]={name:U.name,n:U.n,c:U.c};ICON[U.id]=U.icon;WAVE[U.id]=wa
 let who=null;window.OM={lab,defs,add,cases(a){CASES.push(...a)},img(m){L.forEach(l=>{if(m[l.t])l.img=m[l.t]})},start(){render()},get:()=>S,set(n){S=Object.assign({v:2,done:{},quiz:{},cards:{},days:{},cases:{}},n);store(S);paintStk();if(!document.querySelector('.flash,.opt'))render()},onSave(f){hooks.push(f)},setUser(u){who=u;if((location.hash||'#home')==='#home')render()}};
 }
 </script>
+<script src="units/dims.js"></script>
 <script src="units/foundations.js"></script>
 <script src="units/renal.js"></script>
 <script src="units/gi.js"></script>
